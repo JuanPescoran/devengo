@@ -1,5 +1,7 @@
 # Devengo
 
+[![CI](https://github.com/JuanPescoran/devengo/actions/workflows/ci.yml/badge.svg)](https://github.com/JuanPescoran/devengo/actions/workflows/ci.yml)
+
 Calculadora de bonos para estudiantes de finanzas en Perú que resolvieron un ejercicio en Excel y no saben en qué fila se equivocaron: cada número enseña su fórmula con los valores puestos, y tu columna se compara periodo por periodo.
 
 Nació de un proyecto universitario en grupo. Esta versión está escrita desde cero.
