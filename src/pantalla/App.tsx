@@ -121,7 +121,7 @@ export function App() {
               <div className="mandos">
                 <label className="tasa">
                   <span>
-                    Tasa de mercado <output>{tasa} %</output>
+                    Tasa de mercado {caso?.mercado.tipo} <output>{tasa} %</output>
                   </span>
                   <input type="range" min={0} max={tope} step={0.25} value={tasa} aria-valuetext={`${tasa} por ciento`} onChange={(e) => moverTasa(Number(e.target.value))} />
                 </label>

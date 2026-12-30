@@ -23,3 +23,4 @@
 | `@fontsource-variable/fraunces` e `instrument-sans` | Letras dentro del repositorio, con licencia libre, sin internet | La letra del sistema |
 | `Content-Security-Policy` solo en la versión compilada | El servidor de desarrollo de Vite inyecta código en línea | Permitir `unsafe-inline` |
 | El recorrido con Playwright queda fuera de CI | Tendría que descargar un navegador en cada ejecución | Agregarlo al flujo |
+| Una lámpara que va al cupón desviado | El momento fuerte se ve: la luz viaja hasta tu error | Solo un resplandor sin objeto. Propuesta de Claude |
