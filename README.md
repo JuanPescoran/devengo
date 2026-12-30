@@ -47,7 +47,7 @@ Si en Excel pusiste 25.00 de interés (5 % / 2), `comprobar` responde que te des
 - La duración modificada es la sensibilidad a la tasa de mercado nominal anual capitalizable en cada pago: `Dmac / (1 + tasa del periodo)`. Es la misma convención de `MDURATION` en Excel.
 - En la gracia total el interés se suma al saldo; en la parcial se paga. La prima se paga en el último periodo, sobre el nominal.
 - Con fechas, los pagos se cuentan hacia atrás desde el vencimiento. Si el vencimiento es fin de mes, caen en fin de mes; si la emisión muestra que el calendario es de los días 28, 29 o 30, se respeta ese día.
-- La fracción de periodo usa 30E/360 con base 360 (solo recorta el día 31) y días de calendario con base 365. El interés corrido es lineal sobre el cupón que se pagará; en gracia total es 0.
+- La fracción de periodo usa 30E/360 con base 360 (solo recorta el día 31) y días de calendario con base 365. El divisor son los días del periodo contados así, no 360 entre los pagos por año: en calendarios de fin de mes puede ser 178 o 182, y con pago el 31 la víspera (día 30) ya cuenta el cupón entero. El interés corrido es lineal sobre el cupón que se pagará; en gracia total es 0.
 
 ## Cómo se comprobó
 
@@ -67,7 +67,7 @@ Además, con casos generados al azar (`fast-check`): el saldo termina en 0, se a
 - TCEA y TREA están definidas en el [Reglamento de Gestión de Conducta de Mercado (Res. SBS 3274-2017)](https://www.bn.com.pe/transparenciabn/transparencia-financiera/Res-SBS-3274-2017-Reglamento-Gestion-Conducta-Mercado.pdf) para préstamos y depósitos. Aplicarlas a un bono es una analogía de clase.
 - `comprobar` solo reconoce una lista cerrada de errores, de uno en uno: tasa efectiva dividida entre los pagos por año, nominal tratada como efectiva, capitalización equivocada, gracia total sin capitalizar, amortizar sobre el nominal y descontar un periodo corrido. Dos errores a la vez, o cualquier otro, se informan como desvío sin causa.
 - Sin `tolerancia`, `comprobar` acepta por celda lo mayor entre el nominal × 0.00001 (0.01 para un nominal de 1000) y una unidad del último decimal que escribiste. Si todo entra ahí pero un error típico reproduce mejor tus valores, lo avisa sin darlo por seguro; con pocos decimales ese aviso puede salirte aunque hayas calculado bien. Si redondeaste a céntimos en cada paso, en plazos largos la diferencia acumulada puede pasar la tolerancia.
-- La columna pegada usa punto decimal y empieza en el periodo 1.
+- La columna pegada usa punto decimal y empieza en el periodo 1. La coma se lee como separador de miles: `24,695` es 24695.
 - Las tasas van de 0 a 1000 %: no se admiten negativas. El plazo llega a 100 años.
 - Los números son de coma flotante, pensados para estudiar, no para liquidar operaciones.
 

@@ -16,3 +16,6 @@
 | 30E/360 con base 360 | Regla corta: solo recorta el día 31. Un periodo que cierra a fin de febrero cuenta menos de 180 días | La variante estadounidense de 30/360 |
 | `comprobar` devuelve todas las causas que calzan | Una columna puede no alcanzar para distinguirlas | Elegir la más probable |
 | Columna en negativo se compara sin signo, y se avisa | `PAGO` de Excel devuelve la cuota en negativo | Marcarla como desvío |
+| La coma con tres cifras detrás se lee como miles (`1,000` es mil) | Es el formato de Excel en Perú y no se puede distinguir de una coma decimal | Rechazar toda coma sin punto, (lo propuso la revisión): también rechazaría `1,000` |
+| El divisor de la fracción son los días 30E/360 del periodo, aunque no sean 360 / f | La revisión señaló que la víspera de un pago el 31 ya da fracción 1. Es propio de 30E/360; dividir entre 180 puede dar fracciones mayores que 1 | Divisor fijo 360 / f |
+| `comprobar` avisa del error típico que calza mejor aun dentro de la tolerancia, sin darlo por seguro | Con nominales chicos o pocos decimales el error cabe en el redondeo | Callar, o marcarlo como desvío |
