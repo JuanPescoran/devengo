@@ -1,1 +1,76 @@
-# devengo
+# Devengo
+
+Calculadora de bonos para estudiantes de finanzas en Perú que resolvieron un ejercicio en Excel y no saben en qué fila se equivocaron: cada número enseña su fórmula con los valores puestos, y tu columna se compara periodo por periodo.
+
+Nació de un proyecto universitario en grupo. Esta versión está escrita desde cero.
+
+Por ahora la pantalla es provisional: muestra en texto los indicadores del caso de ejemplo. El resto se usa desde `src/nucleo`.
+
+## Cómo probarlo
+
+Necesitas Node 22.12 o superior (la integración continua usa Node 24).
+
+```
+npm ci
+npm run pruebas
+npm run tipos
+npm run compilar
+npm run dev
+```
+
+## El cálculo, con un ejemplo
+
+Bono bullet de 1000, cupón TEA 5 %, mercado TEA 6 %, pagos semestrales durante 5 años.
+
+1. Tasa cupón del semestre: `(1 + 5%)^(1/2) − 1 = 2.469508%`. No es 5 % / 2.
+2. Tasa de mercado del semestre: `(1 + 6%)^(1/2) − 1 = 2.956301%`.
+3. Cupón: `1000 × 2.469508% = 24.695077`. En el periodo 10 se pagan 1024.695077.
+4. Precio: `24.695077/1.02956301^1 + 24.695077/1.02956301^2 + … + 1024.695077/1.02956301^10 = 958.3827`.
+5. Duración de Macaulay: `Σ t × VP_t / (precio × 2) = 4.4779` años. Modificada: `4.4779 / 1.02956301 = 4.3493`.
+6. Con colocación al 99 %, costos del bonista 0.5 % y del emisor 0.75 %: el bonista paga 995, el emisor recibe 982.5, la TREA es 5.1173 % y la TCEA 5.4138 %.
+
+Si en Excel pusiste 25 de interés (5 % / 2), `comprobar` responde que te desvías desde el periodo 1 (va 24.70) y que dividiste la tasa efectiva anual entre 2.
+
+## Qué se puede pedir
+
+| Función | Qué devuelve |
+|---|---|
+| `resolver(caso)` | Flujo, precio, duraciones, convexidad, TREA, TCEA y, con fechas, precio sucio, interés corrido y precio limpio |
+| `explicar(resultado, que)` | Fórmula, fórmula con valores y resultado de una celda o de un indicador |
+| `comprobar(caso, columna, valores, tolerancia)` | Primer periodo que se desvía y qué error típico reproduce tu columna |
+| `leerColumna(texto)` | Los números de una columna copiada de Excel |
+
+## Convenciones
+
+- Las tasas, la colocación, la prima y los costos se escriben en porcentaje: `5` es 5 %. Colocación, prima y costos son porcentaje del nominal.
+- Sin `colocacionPct`, el bono se coloca al precio de mercado calculado.
+- La duración modificada es la sensibilidad a la tasa de mercado nominal anual capitalizable en cada pago: `Dmac / (1 + tasa del periodo)`. Es la misma convención de `MDURATION` en Excel.
+- En la gracia total el interés se suma al saldo; en la parcial se paga. La prima se paga en el último periodo, sobre el nominal.
+- Con fechas, los pagos se cuentan hacia atrás desde el vencimiento. Si el vencimiento es fin de mes, todos caen en fin de mes.
+- La fracción de periodo usa 30E/360 con base 360 y días de calendario con base 365. El interés corrido es lineal sobre el cupón que se pagará; en gracia total es 0.
+
+## Cómo se comprobó
+
+| Caso | Resultado | Fuente |
+|---|---|---|
+| Cupón 8.75 %, mercado 8.84 %, nominales semestrales, 30 años, base 100 | precio 99.057893 | [31 CFR 356, apéndice B](https://www.law.cornell.edu/cfr/text/31/appendix-B_to_part_356) |
+| Cupón 8 %, rendimiento 9 %, semestral, 2008 a 2016 | duración modificada 5.736 | [MDURATION, Microsoft](https://support.microsoft.com/en-us/office/mduration-function-b3786a69-4f20-469a-94ad-33e5b90a763c) |
+| El ejemplo de arriba, bullet | 958.3827, 4.4779, 4.3493 y convexidad 22.3658 | Valores de referencia fijados antes de programar |
+| El mismo, francés | cuota 114.08, precio 975.29, Dmac 2.63 | Igual |
+| Mensual, 60 periodos | TREA y TCEA con residuo menor a 1e-8 | Recalculadas en la prueba con la fórmula cerrada y el método de la secante |
+
+Además, con casos generados al azar (`fast-check`): el saldo termina en 0, se amortiza todo el principal capitalizado, con cupón igual a mercado y sin prima el precio es el nominal, el precio baja si sube el mercado, la duración modificada y la convexidad coinciden con derivadas numéricas, y el valor presente a la TREA y la TCEA devuelve el monto inicial. Otra prueba evalúa las fórmulas con valores de `explicar` y verifica que den el resultado mostrado.
+
+## Límites
+
+- No calcula impuestos, inflación, tasa flotante, redención anticipada ni periodos irregulares. No trae datos de mercado ni da consejo de inversión.
+- TCEA y TREA están definidas en el [Reglamento de Gestión de Conducta de Mercado (Res. SBS 3274-2017)](https://www.bn.com.pe/transparenciabn/transparencia-financiera/Res-SBS-3274-2017-Reglamento-Gestion-Conducta-Mercado.pdf) para préstamos y depósitos. Aplicarlas a un bono es una analogía de clase.
+- `comprobar` solo reconoce una lista cerrada de errores, de uno en uno: tasa efectiva dividida entre los pagos por año, nominal tratada como efectiva, capitalización equivocada, gracia total sin capitalizar, amortizar sobre el nominal y descontar un periodo corrido. Dos errores a la vez, o cualquier otro, se informan como desvío sin causa.
+- La comparación usa una tolerancia de 0.01. Si redondeaste a céntimos en cada paso, en plazos largos la diferencia acumulada puede superarla.
+- La columna pegada usa punto decimal y empieza en el periodo 1.
+- Las tasas van de 0 a 1000 %: no se admiten negativas. El plazo llega a 100 años.
+- Los números son de coma flotante, pensados para estudiar, no para liquidar operaciones.
+
+## Licencia
+
+[MIT](LICENSE)
