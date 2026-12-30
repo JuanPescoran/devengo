@@ -125,7 +125,7 @@ export function comprobar(caso: Caso, columna: Columna, valoresDelAlumno: number
     const distancia = (otra: number[]) => Math.max(...tuyos.map((v, t) => Math.abs(v - otra[t]!)));
     const propia = distancia(correcta);
     const errores =
-      propia > d.nominal * 1e-12 + 1e-9
+      propia > unidad / 2 + 1e-9
         ? reproducen((suya) => distancia(suya) <= unidad / 2 + 1e-9 && distancia(suya) < propia / 2)
         : [];
     const aviso = errores.length

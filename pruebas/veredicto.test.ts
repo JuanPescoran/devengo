@@ -11,7 +11,8 @@ describe('cómo se titula la comparación', () => {
   });
 
   it('un error que cabe en el margen no se llama «sin desvíos»', () => {
-    const c = comprobar(EJEMPLO, 'interes', leerColumna('25\n25'));
+    const trimestral = { ...EJEMPLO, nominal: 100, plazo: { anios: 5, pagosPorAnio: 4 }, cupon: { tipo: 'efectiva' as const, pct: 3 } };
+    const c = comprobar(trimestral, 'interes', leerColumna('0.75\n0.75'));
     expect(c.desvio).toBeNull();
     expect(c.errores.length).toBeGreaterThan(0);
     expect(titular(c).tono).toBe('ojo');

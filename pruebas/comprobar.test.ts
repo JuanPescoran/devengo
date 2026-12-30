@@ -150,11 +150,24 @@ describe('tolerancia según el nominal y los decimales escritos', () => {
 
   it('avisa del error típico aunque entre en la tolerancia', () => {
     const trimestral: Caso = { ...mensual, plazo: { anios: 5, pagosPorAnio: 4 }, cupon: { tipo: 'efectiva', pct: 3 } };
-    for (const [caso, valor] of [[trimestral, 0.75], [EJEMPLO, 25]] as const) {
-      const c = comprobar(caso, 'interes', Array(8).fill(valor));
-      expect(c.desvio).toBeNull();
-      expect(c.errores.map((e) => e.codigo)).toEqual(['efectiva-entre-f']);
-      expect(c.mensaje).toContain('calzan mejor');
+    const c = comprobar(trimestral, 'interes', Array(8).fill(0.75));
+    expect(c.desvio).toBeNull();
+    expect(c.errores.map((e) => e.codigo)).toEqual(['efectiva-entre-f']);
+    expect(c.mensaje).toContain('calzan mejor');
+  });
+
+  it('no acusa si el redondeo ya explica la diferencia', () => {
+    const uno: Caso = {
+      nominal: 100,
+      plazo: { anios: 1, pagosPorAnio: 1 },
+      cupon: { tipo: 'nominal', pct: 1, capitalizacion: 'mensual' },
+      mercado: { tipo: 'efectiva', pct: 2 },
+      metodo: 'bullet',
+    };
+    expect(resolver(uno).flujo[0]!.interes).toBeCloseTo(1.0046, 4);
+    for (const [caso, texto] of [[uno, '1.00'], [EJEMPLO, '25']] as const) {
+      const c = comprobar(caso, 'interes', leerColumna(texto));
+      expect([c.desvio, c.errores]).toEqual([null, []]);
     }
   });
 
@@ -169,7 +182,7 @@ describe('tolerancia según el nominal y los decimales escritos', () => {
     expect(comprobar(EJEMPLO, 'interes', columna(EJEMPLO, 'interes').map((v) => v + 0.02)).desvio).not.toBeNull();
   });
 
-  it('no acusa una columna correcta redondeada a 2 o más decimales', () => {
+  it('no acusa una columna correcta, con los decimales que sean', () => {
     fc.assert(
       fc.property(
         fc.record({
@@ -179,7 +192,7 @@ describe('tolerancia según el nominal y los decimales escritos', () => {
           pct: fc.integer({ min: 1, max: 30 }),
           metodo: fc.constantFrom('bullet', 'frances', 'aleman'),
           cual: fc.constantFrom('interes', 'amortizacion', 'cuota', 'saldoFinal', 'valorPresente'),
-          decimales: fc.integer({ min: 2, max: 8 }),
+          decimales: fc.integer({ min: 0, max: 8 }),
         }),
         (x) => {
           const caso: Caso = {
