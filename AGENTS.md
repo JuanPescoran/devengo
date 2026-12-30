@@ -12,6 +12,7 @@ Autonomía: 1
 ## Mapa
 
 - `src/nucleo/` cálculo puro. Se importa desde `index.ts`.
+- `src/prestamo/` cálculo puro de préstamos: leer un cronograma y comprobar un pago anticipado. Todavía no tiene pantalla.
 - `src/pantalla/` React. No calcula bonos: llama al núcleo.
 - `src/pantalla/disposicion.ts` acomoda los cupones; `formulario.ts` convierte lo escrito en un caso; `veredicto.ts` titula la comparación.
 - `pruebas/` Vitest, `fast-check` y el recorrido.
