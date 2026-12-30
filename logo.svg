@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Devengo">
+  <path fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M5.500 3.500H26.500V11a5 5 0 0 0 0 10v7.500H5.500V21a5 5 0 0 0 0-10Z"/>
+  <path fill="currentColor" d="M5.500 21 26.500 15v13.500H5.500Z"/>
+</svg>
