@@ -1,4 +1,4 @@
-export { leerColumna } from './columna';
+export { leerColumna, unidadEscrita } from './columna';
 export { comprobar, type CodigoDeError, type Comprobacion, type ErrorTipico } from './comprobar';
 export { ErrorDeEntrada } from './errores';
 export { EJEMPLO } from './ejemplo';
