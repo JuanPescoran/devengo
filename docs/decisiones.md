@@ -41,3 +41,4 @@ La pregunta nueva es «adelanté plata a mi préstamo, ¿el banco lo aplicó bie
 | El lector reconoce cada columna por la cuenta, no por su título | Cada banco le pone otro nombre y al copiar de un PDF el título se pierde. Capital y saldo forman una cadena; el interés es el que da una tasa constante | Una lista de nombres por banco |
 | Los ejemplos que publican los bancos son los datos de prueba | Son cronogramas reales de forma y no tienen datos de nadie | Pedir cronogramas de personas para probar |
 | Una fila que no se pudo leer se devuelve aparte | Callarla daría un veredicto con cuotas de menos | Ignorarla o detener todo |
+| Una cuota cuyas cifras no suman, o cuyo saldo no baja lo que dice el capital, se marca como mal copiada | El sistema de un banco no imprime eso. Sirve para no culpar al banco de un error al copiar, y servirá igual si una foto se lee con IA | Tratarla como error del banco |
