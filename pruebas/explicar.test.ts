@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { COLUMNAS, EJEMPLO, explicar, resolver, type Caso, type Explicacion, type Indicador } from '../src/nucleo';
 
 const evaluar = (cuenta: string): number =>
-  new Function(`return ${cuenta.replace(/(\d+(\.\d+)?(e-?\d+)?)%/g, '($1/100)').replace(/−/g, '-').replace(/×/g, '*').replace(/\^/g, '**')}`)() as number;
+  new Function(`return ${cuenta.replace(/(?<=\d),(?=\d{3})/g, '').replace(/(\d+(\.\d+)?(e-?\d+)?)%/g, '($1/100)').replace(/−/g, '-').replace(/×/g, '*').replace(/\^/g, '**')}`)() as number;
 
 const comprobarCuenta = (e: Explicacion, nombre: string) => {
   const esperado = e.unidad === '%' ? e.resultado / 100 : e.resultado;

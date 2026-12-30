@@ -1,6 +1,7 @@
 import { unidadEscrita } from './columna';
 import { anualizar, capitalizacionesPorAnio, delPeriodo, normalizar, type Datos } from './entrada';
 import { ErrorDeEntrada } from './errores';
+import { conMiles } from './nombres';
 import { construirFlujo, type Variante } from './flujo';
 import { CAPITALIZACIONES, COLUMNAS, type Capitalizacion, type Caso, type Columna, type Tasa } from './tipos';
 
@@ -80,7 +81,7 @@ function intentos(caso: Caso, d: Datos, i: number, k: number): Intento[] {
  * Si se desvía, busca cuáles errores típicos reproducen todos sus valores.
  */
 export function comprobar(caso: Caso, columna: Columna, valoresDelAlumno: number[], tolerancia?: number): Comprobacion {
-  if (!COLUMNAS.includes(columna)) throw new ErrorDeEntrada('columna', `No existe la columna «${String(columna)}». Elige: ${COLUMNAS.join(', ')}.`);
+  if (!COLUMNAS.includes(columna)) throw new ErrorDeEntrada('columna', `No existe la columna «${String(columna)}». Elige una columna del flujo.`);
   if (tolerancia !== undefined && !(Number.isFinite(tolerancia) && tolerancia >= 0)) throw new ErrorDeEntrada('tolerancia', 'La tolerancia tiene que ser un número de 0 en adelante.');
   const d = normalizar(caso);
   const i = delPeriodo(d.teaCupon, d.f);
@@ -146,7 +147,7 @@ export function comprobar(caso: Caso, columna: Columna, valoresDelAlumno: number
     tuyo: tuyos[primero]!,
     diferencia: tuyos[primero]! - correcta[primero]!,
   };
-  const donde = `Te desvías desde el periodo ${desvio.periodo}: va ${desvio.esperado.toFixed(2)} y tienes ${desvio.tuyo.toFixed(2)}.`;
+  const donde = `Te desvías desde el periodo ${desvio.periodo}: va ${conMiles(desvio.esperado.toFixed(2))} y tienes ${conMiles(desvio.tuyo.toFixed(2))}.`;
   const causa = corrida
     ? 'Tus valores son los correctos corridos un periodo: parece que pegaste la fila 0. Empieza en el periodo 1.'
     : errores.length === 0

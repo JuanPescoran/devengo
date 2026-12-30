@@ -1,5 +1,6 @@
 import { capitalizacionesPorAnio } from './entrada';
 import { ErrorDeEntrada } from './errores';
+import { conMiles } from './nombres';
 import { COLUMNAS, type Columna, type Fila, type Resultado, type Tasa } from './tipos';
 
 export type Indicador =
@@ -31,7 +32,7 @@ export interface Explicacion {
 }
 
 const num = (x: number): string => {
-  const texto = String(Math.abs(x) < 1e-9 ? 0 : Number(x.toPrecision(10)));
+  const texto = conMiles(String(Math.abs(x) < 1e-9 ? 0 : Number(x.toPrecision(10))));
   return texto.startsWith('-') ? `(−${texto.slice(1)})` : texto;
 };
 

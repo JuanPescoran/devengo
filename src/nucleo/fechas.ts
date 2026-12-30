@@ -1,3 +1,4 @@
+import { nombreDe } from './nombres';
 import { ErrorDeEntrada } from './errores';
 
 interface Dia {
@@ -16,7 +17,7 @@ export function leerFecha(texto: unknown, campo: string): Dia {
   if (!partes || a < 1900 || a > 2200 || m < 1 || m > 12 || d < 1 || d > finDeMes(a, m)) {
     throw new ErrorDeEntrada(
       campo,
-      `La fecha «${String(texto)}» de ${campo} no existe o está mal escrita. Usa AAAA-MM-DD entre 1900 y 2200, por ejemplo 2027-03-15.`,
+      `La fecha «${String(texto)}» de ${nombreDe(campo)} no existe o está mal escrita. Usa AAAA-MM-DD entre 1900 y 2200, por ejemplo 2027-03-15.`,
     );
   }
   return { a, m, d };

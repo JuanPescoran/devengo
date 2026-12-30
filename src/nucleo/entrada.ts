@@ -1,5 +1,6 @@
 import { ErrorDeEntrada } from './errores';
 import { calendario } from './fechas';
+import { conMiles, nombreDe } from './nombres';
 import { CAPITALIZACIONES, PAGOS_POR_ANIO, type Capitalizacion, type Caso, type Tasa } from './tipos';
 
 export const MAX_ANIOS = 100;
@@ -22,14 +23,14 @@ export interface Datos {
 
 function numero(valor: unknown, campo: string, min: number, max: number): number {
   if (typeof valor !== 'number' || !Number.isFinite(valor) || valor < min || valor > max) {
-    throw new ErrorDeEntrada(campo, `El dato ${campo} vale «${String(valor)}». Escribe un número entre ${min} y ${max}.`);
+    throw new ErrorDeEntrada(campo, `En ${nombreDe(campo)} llegó «${String(valor)}». Escribe un número entre ${conMiles(String(min))} y ${conMiles(String(max))}.`);
   }
   return valor;
 }
 
 function unoDe<T>(valor: unknown, campo: string, opciones: readonly T[]): T {
   if (!opciones.includes(valor as T)) {
-    throw new ErrorDeEntrada(campo, `El dato ${campo} vale «${String(valor)}». Elige una de estas opciones: ${opciones.join(', ')}.`);
+    throw new ErrorDeEntrada(campo, `En ${nombreDe(campo)} llegó «${String(valor)}». Elige una de estas opciones: ${opciones.join(', ')}.`);
   }
   return valor as T;
 }
@@ -44,7 +45,7 @@ export const anualizar = (nominal: number, m: number) => Math.expm1(m * Math.log
 export const delPeriodo = (tea: number, f: number) => Math.expm1(Math.log1p(tea) / f);
 
 function efectivaAnual(tasa: Tasa, campo: string, base: 360 | 365): number {
-  if (!tasa) throw new ErrorDeEntrada(campo, `Falta la tasa de ${campo}. Indica su tipo y su porcentaje.`);
+  if (!tasa) throw new ErrorDeEntrada(campo, `Falta ${nombreDe(campo)}. Indica su tipo y su porcentaje.`);
   unoDe(tasa.tipo, `${campo}.tipo`, ['efectiva', 'nominal']);
   const valor = numero(tasa.pct, `${campo}.pct`, 0, 1000) / 100;
   if (tasa.tipo === 'efectiva') return valor;

@@ -2,6 +2,7 @@ import { delPeriodo, normalizar, type Datos } from './entrada';
 import { ErrorDeEntrada } from './errores';
 import { dias, leerFecha } from './fechas';
 import { construirFlujo } from './flujo';
+import { conMiles } from './nombres';
 import { tir } from './tir';
 import type { Caso, Fila, Resultado, Valuacion } from './tipos';
 
@@ -58,7 +59,7 @@ export function resolver(caso: Caso): Resultado {
   if (!(recibeEmisor > 0)) {
     throw new ErrorDeEntrada(
       'costos',
-      `Los costos del emisor (${d.costosEmisorPct} %) igualan o superan la colocación (${colocacionPct} %): el emisor no recibe nada. Baja los costos.`,
+      `Los costos del emisor (${Number(d.costosEmisorPct.toPrecision(10))} %) igualan o superan la colocación (${conMiles(String(Number(colocacionPct.toPrecision(10))))} %): el emisor no recibe nada. Baja los costos.`,
     );
   }
   const pagos = flujo.map((fila) => fila.flujo);

@@ -1,3 +1,4 @@
+import { conMiles, nombreDe } from './nombres';
 import { ErrorDeEntrada } from './errores';
 import type { Rendimiento } from './tipos';
 
@@ -24,7 +25,7 @@ export function tir(flujos: number[], monto: number, pagosPorAnio: number, campo
   if (!(diferencia(bajo) >= 0 && diferencia(alto) <= 0)) {
     throw new ErrorDeEntrada(
       campo,
-      `No existe una tasa que iguale ${monto} hoy con los pagos del bono: no hay cambio de signo. Revisa ${campo}: el monto inicial tiene que ser positivo.`,
+      `No existe una tasa que iguale ${conMiles(String(Number(monto.toPrecision(10))))} hoy con los pagos del bono: no hay cambio de signo. Revisa ${nombreDe(campo)}: el monto inicial tiene que ser positivo.`,
     );
   }
   for (;;) {
@@ -37,7 +38,7 @@ export function tir(flujos: number[], monto: number, pagosPorAnio: number, campo
   const r = Math.abs(hallada) < 1e-12 ? 0 : hallada;
   const anual = Math.expm1(pagosPorAnio * Math.log1p(r));
   if (!Number.isFinite(anual) || anual > 1e4) {
-    throw new ErrorDeEntrada(campo, `La tasa anual pasa de 1 000 000 %. Revisa ${campo}: el monto inicial es demasiado chico para esos pagos.`);
+    throw new ErrorDeEntrada(campo, `La tasa anual pasa de 1,000,000 %. Revisa ${nombreDe(campo)}: el monto inicial es demasiado chico para esos pagos.`);
   }
   return { pct: anual * 100, tasaPeriodoPct: r * 100, residuo: diferencia(r) };
 }
