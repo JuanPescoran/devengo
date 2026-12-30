@@ -31,3 +31,15 @@
 | En computadora, una tabla corta del flujo bajo el botón | Llena el hueco y muestra que el precio es la suma | La cuenta del cupón fija al costado, que ya abre al tocar |
 | En un celular, los cupones chicos van en fila y miden unos 30 px | Así el cupón grande tiene sitio para lo impreso | Botones de 44 px en dos filas |
 | Cifras con coma de miles, y la coma de miles se acepta al escribir | Así se escriben en el Perú | Rechazarla en el formulario |
+
+## Préstamos: comprobar un pago anticipado
+
+La pregunta nueva es «adelanté plata a mi préstamo, ¿el banco lo aplicó bien?». Vive en `src/prestamo/` y no toca la calculadora de bonos.
+
+| Decisión | Por qué | Qué se descartó |
+|---|---|---|
+| El lector reconoce cada columna por la cuenta, no por su título | Cada banco le pone otro nombre y al copiar de un PDF el título se pierde. Capital y saldo forman una cadena; el interés es el que da una tasa constante | Una lista de nombres por banco |
+| Los ejemplos que publican los bancos son los datos de prueba | Son cronogramas reales de forma y no tienen datos de nadie | Pedir cronogramas de personas para probar |
+| Una fila que no se pudo leer se devuelve aparte | Callarla daría un veredicto con cuotas de menos | Ignorarla o detener todo |
+| Una cuota cuyas cifras no suman, o cuyo saldo no baja lo que dice el capital, se marca como mal copiada | El sistema de un banco no imprime eso. Sirve para no culpar al banco de un error al copiar, y servirá igual si una foto se lee con IA | Tratarla como error del banco |
+| El segundo cronograma prueba primero el orden de columnas del primero | Con dos o tres cuotas no se distingue el interés del seguro, y el seguro acababa acusando al banco. Lo encontró la medición con préstamos nuevos | Pedir un mínimo de cuotas |
