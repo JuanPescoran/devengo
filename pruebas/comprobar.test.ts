@@ -198,3 +198,8 @@ describe('tolerancia según el nominal y los decimales escritos', () => {
     );
   });
 });
+
+it('leerColumna lee la notación científica de Excel', () => {
+  expect(leerColumna('500\n-2.27374E-13\n1E+06\n(1.5e-2)')).toEqual([500, -2.27374e-13, 1e6, -0.015]);
+  expect(() => leerColumna('1E999')).toThrow('Fila 1');
+});
