@@ -55,6 +55,12 @@ export function resolver(caso: Caso): Resultado {
   const colocacionPct = caso.colocacionPct ?? (precio / d.nominal) * 100;
   const pagaBonista = (d.nominal * (colocacionPct + d.costosBonistaPct)) / 100;
   const recibeEmisor = (d.nominal * (colocacionPct - d.costosEmisorPct)) / 100;
+  if (!(recibeEmisor > 0)) {
+    throw new ErrorDeEntrada(
+      'costos',
+      `Los costos del emisor (${d.costosEmisorPct} %) igualan o superan la colocación (${colocacionPct} %): el emisor no recibe nada. Baja los costos.`,
+    );
+  }
   const pagos = flujo.map((fila) => fila.flujo);
   return {
     caso,
@@ -74,7 +80,7 @@ export function resolver(caso: Caso): Resultado {
     pagaBonista,
     recibeEmisor,
     trea: tir(pagos, pagaBonista, d.f, 'colocacionPct'),
-    tcea: tir(pagos, recibeEmisor, d.f, 'costos del emisor y colocacionPct'),
+    tcea: tir(pagos, recibeEmisor, d.f, 'costos'),
     valuacion: caso.fechaValuacion === undefined ? undefined : valuar(d, flujo, k, caso.fechaValuacion),
   };
 }

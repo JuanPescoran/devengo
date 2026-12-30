@@ -16,7 +16,7 @@ const malos: [string, unknown, string][] = [
   ['método inventado', { metodo: 'americano' }, 'metodo'],
   ['costo sin pagador', { costos: [{ nombre: 'x', pct: 1, paga: 'otro' }] }, 'costos[0].paga'],
   ['colocación cero', { colocacionPct: 0 }, 'colocacionPct'],
-  ['costos que se comen todo', { costos: [{ nombre: 'x', pct: 99, paga: 'emisor' }] }, 'costos del emisor y colocacionPct'],
+  ['costos que se comen todo', { costos: [{ nombre: 'x', pct: 99, paga: 'emisor' }] }, 'costos'],
   ['saldo que se dispara', { plazo: { anios: 100, pagosPorAnio: 12 }, cupon: { tipo: 'efectiva', pct: 1000 }, gracia: { periodos: 1199, tipo: 'total' } }, 'cupon.pct'],
 ];
 
@@ -38,6 +38,11 @@ describe('entradas malas', () => {
 
   it('tir halla tasas negativas', () => {
     expect(tir([0, 100], 121, 1).pct).toBeCloseTo((Math.sqrt(100 / 121) - 1) * 100, 10);
+  });
+
+  it('una tasa que sale cero se muestra como cero', () => {
+    const plana = resolver({ ...EJEMPLO, mercado: { tipo: 'efectiva', pct: 0 }, colocacionPct: undefined, costos: [] });
+    expect(plana.trea.pct).toBe(0);
   });
 
   it('no modifica el caso', () => {

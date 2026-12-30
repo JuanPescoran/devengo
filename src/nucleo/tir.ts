@@ -33,7 +33,8 @@ export function tir(flujos: number[], monto: number, pagosPorAnio: number, campo
     if (diferencia(medio) > 0) bajo = medio;
     else alto = medio;
   }
-  const r = Math.abs(diferencia(bajo)) < Math.abs(diferencia(alto)) ? bajo : alto;
+  const hallada = Math.abs(diferencia(bajo)) < Math.abs(diferencia(alto)) ? bajo : alto;
+  const r = Math.abs(hallada) < 1e-12 ? 0 : hallada;
   const anual = Math.expm1(pagosPorAnio * Math.log1p(r));
   if (!Number.isFinite(anual) || anual > 1e4) {
     throw new ErrorDeEntrada(campo, `La tasa anual pasa de 1 000 000 %. Revisa ${campo}: el monto inicial es demasiado chico para esos pagos.`);
