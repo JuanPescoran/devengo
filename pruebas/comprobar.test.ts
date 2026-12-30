@@ -203,3 +203,9 @@ it('leerColumna lee la notación científica de Excel', () => {
   expect(leerColumna('500\n-2.27374E-13\n1E+06\n(1.5e-2)')).toEqual([500, -2.27374e-13, 1e6, -0.015]);
   expect(() => leerColumna('1E999')).toThrow('Fila 1');
 });
+
+it('reconoce la capitalización quincenal usada por error', () => {
+  const valor = 1000 * (Math.sqrt((1 + 0.36 / 24) ** 24) - 1);
+  const c = comprobar({ ...EJEMPLO, cupon: { tipo: 'nominal', pct: 36, capitalizacion: 'semestral' } }, 'interes', Array(10).fill(valor));
+  expect(c.mensaje).toContain('quincenal en vez de semestral');
+});

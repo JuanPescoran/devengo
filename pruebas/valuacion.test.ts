@@ -53,11 +53,23 @@ describe('valuación entre fechas de pago', () => {
 describe('fines de mes desiguales', () => {
   it.each([
     ['2025-12-30', '2030-06-30', '2026-06-30', '2026-12-30'],
+    ['2026-08-28', '2027-02-28', '2027-02-28', undefined],
     ['2026-08-28', '2027-08-28', '2027-02-28', '2027-08-28'],
     ['2026-08-30', '2028-02-29', '2027-02-28', '2027-08-30'],
     ['2026-06-30', '2027-06-30', '2026-12-31', '2027-06-30'],
   ])('de %s a %s', (emision, vencimiento, primero, segundo) => {
     const r = resolver({ ...EJEMPLO, plazo: { emision, vencimiento, pagosPorAnio: 2 } });
-    expect(r.flujo.slice(0, 2).map((f) => f.fecha)).toEqual([primero, segundo]);
+    expect([r.flujo[0]?.fecha, r.flujo[1]?.fecha]).toEqual([primero, segundo]);
   });
+});
+
+it('30E/360 cuenta el día 31 como 30', () => {
+  const r = resolver({ ...EJEMPLO, plazo: { emision: '2026-08-31', vencimiento: '2027-08-31', pagosPorAnio: 2 }, fechaValuacion: '2026-10-15' });
+  expect([r.valuacion!.diasTranscurridos, r.valuacion!.diasPeriodo]).toEqual([45, 178]);
+});
+
+it('la capitalización diaria usa la base de días elegida', () => {
+  const diaria = { ...EJEMPLO, mercado: { tipo: 'nominal', pct: 36, capitalizacion: 'diaria' } as const };
+  expect(resolver({ ...diaria, baseDias: 365 }).teaMercadoPct).toBeCloseTo(((1 + 0.36 / 365) ** 365 - 1) * 100, 10);
+  expect(resolver(diaria).teaMercadoPct).toBeCloseTo(((1 + 0.36 / 360) ** 360 - 1) * 100, 10);
 });
