@@ -42,3 +42,4 @@ La pregunta nueva es «adelanté plata a mi préstamo, ¿el banco lo aplicó bie
 | Los ejemplos que publican los bancos son los datos de prueba | Son cronogramas reales de forma y no tienen datos de nadie | Pedir cronogramas de personas para probar |
 | Una fila que no se pudo leer se devuelve aparte | Callarla daría un veredicto con cuotas de menos | Ignorarla o detener todo |
 | Una cuota cuyas cifras no suman, o cuyo saldo no baja lo que dice el capital, se marca como mal copiada | El sistema de un banco no imprime eso. Sirve para no culpar al banco de un error al copiar, y servirá igual si una foto se lee con IA | Tratarla como error del banco |
+| El segundo cronograma prueba primero el orden de columnas del primero | Con dos o tres cuotas no se distingue el interés del seguro, y el seguro acababa acusando al banco. Lo encontró la medición con préstamos nuevos | Pedir un mínimo de cuotas |
