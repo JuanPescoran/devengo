@@ -7,12 +7,14 @@ Autonomía: 1
 - `npm ci` instala con candado.
 - `npm run pruebas`, `npm run tipos`, `npm run compilar`: todo tiene que pasar.
 - `npm run dev` abre la pantalla.
+- `python pruebas/recorrido.py` recorre la versión compilada. Pide Playwright con Chromium; no corre en CI.
 
 ## Mapa
 
 - `src/nucleo/` cálculo puro. Se importa desde `index.ts`.
-- `src/pantalla/` React. No calcula: llama al núcleo.
-- `pruebas/` Vitest y `fast-check`.
+- `src/pantalla/` React. No calcula bonos: llama al núcleo.
+- `src/pantalla/disposicion.ts` acomoda los cupones; `formulario.ts` convierte lo escrito en un caso.
+- `pruebas/` Vitest, `fast-check` y el recorrido.
 - `docs/decisiones.md` por qué está así.
 
 ## Reglas
@@ -22,4 +24,5 @@ Autonomía: 1
 - Sin comentarios, salvo documentación de funciones públicas.
 - Una entrada mala lanza `ErrorDeEntrada` con el campo y cómo corregirlo.
 - Un error típico nuevo lleva su prueba y su línea en «Límites» del README.
+- Nada de `dangerouslySetInnerHTML` ni recursos de internet: la compilación lleva `Content-Security-Policy`.
 - Una dependencia nueva se justifica en `docs/decisiones.md`.

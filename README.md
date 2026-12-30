@@ -4,7 +4,9 @@ Calculadora de bonos para estudiantes de finanzas en Perú que resolvieron un ej
 
 Nació de un proyecto universitario en grupo. Esta versión está escrita desde cero.
 
-Por ahora la pantalla es provisional: muestra en texto los indicadores del caso de ejemplo. El resto se usa desde `src/nucleo`.
+![La lámpara señala el cupón donde se desvió la columna pegada](docs/captura.png)
+
+Cada cupón es un pago: su área es lo que paga y su parte encendida es lo que vale hoy. Al mover la tasa de mercado se apagan todos a la vez. Al tocar uno se abre su cuenta. «Comparar con mi Excel» recibe tu columna y señala el cupón donde te desviaste.
 
 ## Cómo probarlo
 
@@ -16,6 +18,15 @@ npm run pruebas
 npm run tipos
 npm run compilar
 npm run dev
+```
+
+El recorrido en navegador (360×640 y 1280×800) no corre en la integración continua porque necesita descargar Chromium:
+
+```
+pip install playwright
+python -m playwright install chromium
+npm run compilar
+python pruebas/recorrido.py
 ```
 
 ## El cálculo, con un ejemplo
@@ -63,6 +74,9 @@ Además, con casos generados al azar (`fast-check`): el saldo termina en 0, se a
 
 ## Límites
 
+- La pantalla necesita servirse por HTTP (`npm run dev` o GitHub Pages): abrir `dist/index.html` con doble clic no funciona.
+- Con más de 48 periodos, cada pieza de la lámina junta varios cupones; la tabla los muestra uno por uno. Los pagos muy pequeños se dibujan agrandados para poder tocarlos, y la lámina lo avisa.
+- La pantalla compara con una tolerancia de 0.01 y no permite cambiarla.
 - No calcula impuestos, inflación, tasa flotante, redención anticipada ni periodos irregulares. No trae datos de mercado ni da consejo de inversión.
 - TCEA y TREA están definidas en el [Reglamento de Gestión de Conducta de Mercado (Res. SBS 3274-2017)](https://www.bn.com.pe/transparenciabn/transparencia-financiera/Res-SBS-3274-2017-Reglamento-Gestion-Conducta-Mercado.pdf) para préstamos y depósitos. Aplicarlas a un bono es una analogía de clase.
 - `comprobar` solo reconoce una lista cerrada de errores, de uno en uno: tasa efectiva dividida entre los pagos por año, nominal tratada como efectiva, capitalización equivocada, gracia total sin capitalizar, amortizar sobre el nominal y descontar un periodo corrido. Dos errores a la vez, o cualquier otro, se informan como desvío sin causa.
@@ -73,4 +87,4 @@ Además, con casos generados al azar (`fast-check`): el saldo termina en 0, se a
 
 ## Licencia
 
-[MIT](LICENSE)
+[MIT](LICENSE). Las letras [Fraunces](public/licencias/Fraunces-OFL.txt) e [Instrument Sans](public/licencias/InstrumentSans-OFL.txt) van dentro del proyecto con licencia SIL OFL 1.1.

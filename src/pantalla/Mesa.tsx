@@ -27,20 +27,25 @@ export function Mesa({
 
   const grupos = agrupar(r.flujo);
   const margen = 8;
-  const util = { ancho: Math.max(0, medida.ancho - margen * 2), alto: Math.max(0, medida.alto - margen * 2) };
+  const techo = 44;
+  const util = { ancho: Math.max(0, medida.ancho - margen * 2), alto: Math.max(0, medida.alto - margen - techo) };
   const lamina = util.ancho ? disponer(grupos.map((g) => g.flujo), util.ancho, util.alto) : null;
   const subida = lamina ? Math.max(0, (util.alto - lamina.alto) / 2) : 0;
   const desvio = juicio?.desvio?.periodo ?? null;
   const objetivo = desvio === null ? -1 : grupos.findIndex((g) => desvio >= g.desde && desvio <= g.hasta);
   const piezaObjetivo = lamina?.piezas[objetivo];
   const lampara = piezaObjetivo
-    ? { x: piezaObjetivo.x + margen + piezaObjetivo.celda / 2, y: piezaObjetivo.y + margen + subida + piezaObjetivo.celda / 2 }
+    ? { x: piezaObjetivo.x + margen + piezaObjetivo.celda / 2, y: piezaObjetivo.y + techo + subida + piezaObjetivo.celda / 2 }
     : { x: medida.ancho * 0.72, y: 0 };
 
   return (
     <div className={`mesa${objetivo >= 0 ? ' juzgando' : ''}${juicio && !juicio.desvio ? ' calza' : ''}`}>
       <div className="foco" aria-hidden="true" style={{ transform: `translate(${lampara.x}px, ${lampara.y}px)` }} />
-      <div ref={caja} className="lamina" style={{ minHeight: lamina ? lamina.alto + margen * 2 : undefined }}>
+      <div className="haz" aria-hidden="true" style={{ transform: `translateX(${lampara.x}px)`, height: Math.max(0, lampara.y - 20) }} />
+      <div className="lampara" aria-hidden="true" style={{ transform: `translateX(${Math.min(Math.max(lampara.x, 30), medida.ancho - 30)}px)` }}>
+        <span key={desvio ?? 'quieta'} />
+      </div>
+      <div ref={caja} className="lamina" style={{ minHeight: lamina ? lamina.alto + margen + techo : undefined }}>
         <ul aria-label="Cupones del bono">
           {lamina?.piezas.map((p, i) => {
             const g = grupos[i]!;
@@ -54,10 +59,10 @@ export function Mesa({
                   type="button"
                   className={`cupon${marca}${g.flujo > 0 ? '' : ' vacio'}`}
                   style={{
-                    transform: `translate(${p.x + margen}px, ${p.y + margen + subida}px)`,
+                    transform: `translate(${p.x + margen}px, ${p.y + techo + subida}px)`,
                     width: p.celda,
                     height: p.celda,
-                    filter: `drop-shadow(${((cx - lampara.x) / 45).toFixed(1)}px 7px 5px rgb(1 3 16 / 0.75))`,
+                    filter: `drop-shadow(0 2px 0 rgb(132 78 84 / 0.9)) drop-shadow(${((cx - lampara.x) / 45).toFixed(1)}px 7px 5px rgb(1 3 16 / 0.75))`,
                   }}
                   aria-label={`${nombre}: paga ${cifra(g.flujo)}, hoy vale ${cifra(g.valor)}${i === objetivo ? '. Aquí te desviaste' : ''}`}
                   onClick={() => alAbrir(i === objetivo ? desvio! : g.desde)}

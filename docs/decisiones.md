@@ -16,3 +16,10 @@
 | 30E/360 con base 360 | Regla corta: solo recorta el día 31. Un periodo que cierra a fin de febrero cuenta menos de 180 días | La variante estadounidense de 30/360 |
 | `comprobar` devuelve todas las causas que calzan | Una columna puede no alcanzar para distinguirlas | Elegir la más probable |
 | Columna en negativo se compara sin signo, y se avisa | `PAGO` de Excel devuelve la cuota en negativo | Marcarla como desvío |
+| Cada cupón es un cuadrado de área proporcional a su pago, con la parte encendida proporcional a su valor presente | Toda la luz junta es el precio y se ve de un vistazo | Una tira horizontal (los cupones chicos casi desaparecen) y una sola columna (dejan de ser cupones). Propuesta de Claude |
+| Un tamaño mínimo para tocar, con aviso cuando se usa | Un cupón de 8 píxeles no se puede tocar | Área exacta sin poder tocarlo |
+| Más de 48 periodos se juntan en la lámina | Hasta 1200 piezas no se distinguen | Desplazar de lado |
+| Cuadrados en DOM con CSS, sin motor gráfico | Cada cupón es un botón con teclado y lector de pantalla | Canvas o WebGL |
+| `@fontsource-variable/fraunces` e `instrument-sans` | Letras dentro del repositorio, con licencia libre, sin internet | La letra del sistema |
+| `Content-Security-Policy` solo en la versión compilada | El servidor de desarrollo de Vite inyecta código en línea | Permitir `unsafe-inline` |
+| El recorrido con Playwright queda fuera de CI | Tendría que descargar un navegador en cada ejecución | Agregarlo al flujo |

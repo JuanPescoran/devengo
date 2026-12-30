@@ -26,6 +26,7 @@ body {
 }
 h1, h2, .precio output, .resultado, .indicadores b { font-family: 'Fraunces Variable', Georgia, serif; }
 h1 { font-size: 1.7rem; line-height: 1.1; margin: 0; font-weight: 600; text-wrap: balance; }
+main > section:not(.portada) > h2::before { content: ''; display: block; width: 46px; height: 5px; margin-bottom: 0.6rem; border-radius: 3px; background: var(--luz); box-shadow: 0 0 18px 3px rgb(255 190 110 / 0.5); }
 h2 { font-size: 1.35rem; line-height: 1.2; margin: 0 0 0.9rem; font-weight: 600; }
 p { margin: 0 0 0.6rem; }
 a { color: var(--luz-alta); }
@@ -91,6 +92,13 @@ a.principal { display: inline-flex; align-items: center; justify-content: center
   transition: transform 1.1s var(--rebote), width 0.6s, height 0.6s, margin 0.6s;
 }
 .juzgando .foco { width: 300px; height: 300px; margin: -150px; background: radial-gradient(closest-side, rgb(255 225 170 / 0.75), rgb(255 170 100 / 0.22) 55%, transparent); }
+.lampara { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; transition: transform 1.1s var(--rebote); }
+.lampara span { display: block; position: relative; width: 56px; height: 24px; margin-left: -28px; border-radius: 28px 28px 5px 5px; background: radial-gradient(120% 140% at 30% 0, #6d7ad0, #2a357a 55%, #161e4e); box-shadow: inset 0 -3px 0 #ffd59a, 0 6px 18px 2px rgb(255 190 110 / 0.55); transform-origin: 50% -20px; animation: pendulo 1.6s ease-out; }
+.lampara span::before { content: ''; position: absolute; left: 27px; bottom: 22px; width: 2px; height: 20px; background: #5661ab; }
+.lampara span::after { content: ''; position: absolute; left: 20px; bottom: -6px; width: 16px; height: 8px; border-radius: 0 0 8px 8px; background: #fff1cf; }
+@keyframes pendulo { 0% { rotate: 16deg; } 25% { rotate: -11deg; } 45% { rotate: 7deg; } 65% { rotate: -4deg; } 82% { rotate: 2deg; } 100% { rotate: 0deg; } }
+.haz { position: absolute; left: 0; top: 22px; width: 150px; margin-left: -75px; z-index: 1; pointer-events: none; opacity: 0; clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); background: linear-gradient(rgb(255 236 190 / 0.6), rgb(255 190 120 / 0.12)); transition: transform 1.1s var(--rebote), height 0.8s, opacity 0.6s; }
+.juzgando .haz { opacity: 1; }
 .lamina { position: relative; height: clamp(256px, calc(100svh - 372px), 360px); flex: 1 0 auto; }
 .cupon, .cupon:hover:not(:disabled) {
   position: absolute;
@@ -140,6 +148,7 @@ a.principal { display: inline-flex; align-items: center; justify-content: center
 .numero, .monto { position: absolute; left: 7px; font-variant-numeric: tabular-nums; border-radius: 4px; background: var(--tinta); color: var(--texto); line-height: 1.25; padding: 0 4px; }
 .numero { top: 4px; font-size: 0.75rem; }
 .monto { bottom: 6px; font-size: 0.85rem; }
+.trama::after { content: ''; position: absolute; inset: 7px 8px; border: 1px solid #fff; border-radius: 3px; }
 .vacio .papel { background: none; border: 2px dashed var(--borde); mask: none; }
 .cupon:hover .papel { transform: translateY(-3px) rotate(-1.5deg); }
 .cupon:active .papel { transform: translateY(2px) scale(0.95); }
@@ -164,9 +173,10 @@ input[type='range'] { width: 100%; height: 32px; margin: 0; accent-color: var(--
 
 main > section:not(.portada) { margin-top: 2.5rem; scroll-margin-top: 12px; }
 .indicadores { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.7rem; margin-bottom: 0.9rem; }
-.indicadores button { width: 100%; height: 100%; text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: 0.3rem; }
+.indicadores button, .indicadores button:hover:not(:disabled) { position: relative; width: 100%; height: 100%; text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: 0.3rem; padding-left: 1.15rem; background: radial-gradient(120px 70px at 100% 0, rgb(255 188 112 / 0.2), transparent), radial-gradient(circle at 0 50%, var(--tinta) 0 3px, #0000 3.5px) 0 0 / 100% 12px repeat-y, linear-gradient(170deg, #202c70, #141c4d); }
+.indicadores button:hover:not(:disabled) { border-color: var(--luz); }
 .indicadores span { color: var(--suave); font-size: 0.85rem; line-height: 1.25; }
-.indicadores b { font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.indicadores b { color: var(--luz-alta); font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .nota { color: var(--suave); font-size: 0.85rem; }
 
 .grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0.8rem; align-items: start; }
