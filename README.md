@@ -6,6 +6,8 @@ Nació de un proyecto universitario en grupo. Esta versión está escrita desde 
 
 ![La lámpara señala el cupón donde se desvió la columna pegada](docs/captura.png)
 
+[Demo](https://juanpescoran.github.io/devengo/) · **In English:** a bond calculator for finance students. Every figure opens its own formula, and if you paste a column from your spreadsheet it tells you the first period where you went wrong and which common mistake explains it. TypeScript core with no UI dependency, checked against a published US Treasury example, Microsoft's MDURATION example and property-based tests; React for the screen. No server, no accounts.
+
 Cada cupón es un pago: su área es lo que paga y su parte encendida es lo que vale hoy. Los cupones con espacio traen impreso cuánto es cupón, cuánto principal y cuánto vale hoy. Al mover la tasa de mercado, la luz de todos cambia a la vez. Al tocar uno se abre su cuenta. «Comparar con mi Excel» recibe tu columna y señala el cupón donde te desviaste; si todo entra en el margen de redondeo pero un error típico calza mejor, te avisa.
 
 ## Cómo probarlo
