@@ -15,7 +15,7 @@ export function unidadEscrita(valores: number[]): number {
 /** Convierte una columna copiada de Excel, con punto decimal, en números. Recuerda cuántos decimales traía. */
 export function leerColumna(texto: string): number[] {
   let decimales = 0;
-  const lineas = texto.replace(/[\u00a0\u202f]/g, ' ').replace(/\s+$/, '').split(/\r\n|\r|\n/);
+  const lineas = texto.replace(/[\u00a0\u202f]/g, ' ').trimEnd().split(/\r\n|\r|\n/);
   if (lineas.length === 1 && lineas[0] === '') {
     throw new ErrorDeEntrada('columna', 'No pegaste nada. Copia tu columna en Excel, desde el periodo 1, y pégala.');
   }
