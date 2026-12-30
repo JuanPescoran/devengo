@@ -1,3 +1,4 @@
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { comprobar, EJEMPLO, leerColumna, resolver, type Caso, type Columna } from '../src/nucleo';
 
@@ -18,7 +19,7 @@ describe('comprobar', () => {
   });
 
   it('dividir la efectiva entre f', () => {
-    const c = comprobar(EJEMPLO, 'interes', Array(10).fill(25));
+    const c = comprobar(EJEMPLO, 'interes', leerColumna(Array(10).fill('25.00').join('\n')));
     expect(c.desvio).toMatchObject({ periodo: 1, tuyo: 25 });
     expect(c.desvio!.diferencia).toBeCloseTo(25 - 24.695, 3);
     expect(c.errores.map((e) => e.codigo)).toEqual(['efectiva-entre-f']);
@@ -111,4 +112,100 @@ describe('leerColumna', () => {
   ])('rechaza «%s»', (texto, mensaje) => {
     expect(() => leerColumna(texto)).toThrow(mensaje);
   });
+});
+
+describe('fila 0', () => {
+  const frances: Caso = { ...EJEMPLO, metodo: 'frances' };
+  it.each<[string, Caso, Columna, number[]]>([
+    ['flujo sin el principal', EJEMPLO, 'flujo', Array(10).fill(24.7)],
+    ['sin la prima', { ...EJEMPLO, primaPct: 1 }, 'prima', Array(10).fill(0)],
+    ['sin amortizar', EJEMPLO, 'saldoFinal', Array(10).fill(1000)],
+    ['solo la celda 1 mal', EJEMPLO, 'interes', [25, ...Array(9).fill(24.7)]],
+    ['cuota inventada en la celda 1', frances, 'cuota', [999, ...Array(9).fill(114.08)]],
+  ])('no la diagnostica: %s', (_, caso, cual, valores) => {
+    expect(comprobar(caso, cual, valores).mensaje).not.toContain('fila 0');
+  });
+
+  it('la reconoce aunque el desvío empiece después de la gracia', () => {
+    const c = comprobar(conGracia, 'amortizacion', [0, ...columna(conGracia, 'amortizacion').slice(0, 9)]);
+    expect(c.desvio!.periodo).toBe(3);
+    expect(c.mensaje).toContain('fila 0');
+  });
+});
+
+describe('tolerancia según el nominal y los decimales escritos', () => {
+  const mensual: Caso = {
+    nominal: 100,
+    plazo: { anios: 5, pagosPorAnio: 12 },
+    cupon: { tipo: 'efectiva', pct: 5 },
+    mercado: { tipo: 'efectiva', pct: 6 },
+    metodo: 'bullet',
+  };
+
+  it('ve TEA entre 12 con nominal 100', () => {
+    const c = comprobar(mensual, 'interes', Array(60).fill((100 * 0.05) / 12));
+    expect(c.desvio!.periodo).toBe(1);
+    expect(c.errores.map((e) => e.codigo)).toEqual(['efectiva-entre-f']);
+  });
+
+  it('avisa del error típico aunque entre en la tolerancia', () => {
+    const trimestral: Caso = { ...mensual, plazo: { anios: 5, pagosPorAnio: 4 }, cupon: { tipo: 'efectiva', pct: 3 } };
+    for (const [caso, valor] of [[trimestral, 0.75], [EJEMPLO, 25]] as const) {
+      const c = comprobar(caso, 'interes', Array(8).fill(valor));
+      expect(c.desvio).toBeNull();
+      expect(c.errores.map((e) => e.codigo)).toEqual(['efectiva-entre-f']);
+      expect(c.mensaje).toContain('calzan mejor');
+    }
+  });
+
+  it('con dos decimales escritos, 25.00 ya es un desvío', () => {
+    expect(comprobar(EJEMPLO, 'interes', leerColumna('25.00\n25.00')).desvio!.periodo).toBe(1);
+  });
+
+  it('crece con el nominal', () => {
+    const grande: Caso = { ...EJEMPLO, nominal: 1e7 };
+    const corridos = columna(grande, 'interes').map((v) => v + 50);
+    expect(comprobar(grande, 'interes', corridos).desvio).toBeNull();
+    expect(comprobar(EJEMPLO, 'interes', columna(EJEMPLO, 'interes').map((v) => v + 0.02)).desvio).not.toBeNull();
+  });
+
+  it('no acusa una columna correcta redondeada a 2 o más decimales', () => {
+    fc.assert(
+      fc.property(
+        fc.record({
+          nominal: fc.constantFrom(100, 1000, 25000),
+          anios: fc.integer({ min: 1, max: 10 }),
+          pagosPorAnio: fc.constantFrom(1, 2, 4, 12),
+          pct: fc.integer({ min: 1, max: 30 }),
+          metodo: fc.constantFrom('bullet', 'frances', 'aleman'),
+          cual: fc.constantFrom('interes', 'amortizacion', 'cuota', 'saldoFinal', 'valorPresente'),
+          decimales: fc.integer({ min: 2, max: 8 }),
+        }),
+        (x) => {
+          const caso: Caso = {
+            nominal: x.nominal,
+            plazo: { anios: x.anios, pagosPorAnio: x.pagosPorAnio },
+            cupon: { tipo: 'nominal', pct: x.pct, capitalizacion: 'mensual' },
+            mercado: { tipo: 'efectiva', pct: x.pct + 1 },
+            metodo: x.metodo as Caso['metodo'],
+          };
+          const texto = resolver(caso).flujo.map((f) => f[x.cual as Columna].toFixed(x.decimales)).join('\n');
+          const c = comprobar(caso, x.cual as Columna, leerColumna(texto));
+          expect([c.desvio, c.errores]).toEqual([null, []]);
+        },
+      ),
+      { numRuns: 400 },
+    );
+  });
+});
+
+it('leerColumna lee la notación científica de Excel', () => {
+  expect(leerColumna('500\n-2.27374E-13\n1E+06\n(1.5e-2)')).toEqual([500, -2.27374e-13, 1e6, -0.015]);
+  expect(() => leerColumna('1E999')).toThrow('Fila 1');
+});
+
+it('reconoce la capitalización quincenal usada por error', () => {
+  const valor = 1000 * (Math.sqrt((1 + 0.36 / 24) ** 24) - 1);
+  const c = comprobar({ ...EJEMPLO, cupon: { tipo: 'nominal', pct: 36, capitalizacion: 'semestral' } }, 'interes', Array(10).fill(valor));
+  expect(c.mensaje).toContain('quincenal en vez de semestral');
 });

@@ -1,3 +1,4 @@
+import { unidadEscrita } from './columna';
 import { anualizar, capitalizacionesPorAnio, delPeriodo, normalizar, type Datos } from './entrada';
 import { ErrorDeEntrada } from './errores';
 import { construirFlujo, type Variante } from './flujo';
@@ -78,9 +79,9 @@ function intentos(caso: Caso, d: Datos, i: number, k: number): Intento[] {
  * Compara una columna del alumno, desde el periodo 1, contra el flujo correcto.
  * Si se desvía, busca cuáles errores típicos reproducen todos sus valores.
  */
-export function comprobar(caso: Caso, columna: Columna, valoresDelAlumno: number[], tolerancia = 0.01): Comprobacion {
+export function comprobar(caso: Caso, columna: Columna, valoresDelAlumno: number[], tolerancia?: number): Comprobacion {
   if (!COLUMNAS.includes(columna)) throw new ErrorDeEntrada('columna', `No existe la columna «${String(columna)}». Elige: ${COLUMNAS.join(', ')}.`);
-  if (!Number.isFinite(tolerancia) || tolerancia < 0) throw new ErrorDeEntrada('tolerancia', 'La tolerancia tiene que ser un número de 0 en adelante.');
+  if (tolerancia !== undefined && !(Number.isFinite(tolerancia) && tolerancia >= 0)) throw new ErrorDeEntrada('tolerancia', 'La tolerancia tiene que ser un número de 0 en adelante.');
   const d = normalizar(caso);
   const i = delPeriodo(d.teaCupon, d.f);
   const k = delPeriodo(d.teaMercado, d.f);
@@ -98,27 +99,47 @@ export function comprobar(caso: Caso, columna: Columna, valoresDelAlumno: number
 
   const sinSigno = valoresDelAlumno.some((v) => v < 0) && valoresDelAlumno.every((v) => v <= 0) && correcta.every((v) => v >= 0);
   const tuyos = sinSigno ? valoresDelAlumno.map(Math.abs) : valoresDelAlumno;
-  const lejos = (a: number, b: number) => Math.abs(a - b) > tolerancia + 1e-9;
+  const unidad = unidadEscrita(valoresDelAlumno);
+  const margen = tolerancia ?? Math.max(d.nominal * 1e-5, unidad);
+  const lejos = (a: number, b: number) => Math.abs(a - b) > margen + 1e-9;
   const primero = tuyos.findIndex((v, t) => lejos(v, correcta[t]!));
   const nota = sinSigno ? ' Tus valores venían en negativo, como los devuelve PAGO en Excel: se compararon sin signo.' : '';
   const base = { comparados: tuyos.length, periodos: d.n, sinSigno };
 
+  const reproducen = (sirve: (suya: number[]) => boolean): ErrorTipico[] => {
+    const vistas: { codigo: CodigoDeError; suya: number[] }[] = [];
+    const errores: ErrorTipico[] = [];
+    for (const intento of intentos(caso, d, i, k)) {
+      const suya = construirFlujo(d, intento.i, intento.k, intento.variante).map((fila) => fila[columna]);
+      if (!sirve(suya)) continue;
+      if (vistas.some((otra) => otra.codigo === intento.codigo && otra.suya.every((v, t) => v === suya[t]))) continue;
+      vistas.push({ codigo: intento.codigo, suya });
+      errores.push({ codigo: intento.codigo, descripcion: intento.descripcion });
+    }
+    return errores;
+  };
+
   if (primero < 0) {
     const alcance = tuyos.length === d.n ? `Los ${d.n} periodos coinciden.` : `Los ${tuyos.length} periodos que pegaste coinciden; no se revisaron los otros ${d.n - tuyos.length}.`;
-    return { ...base, desvio: null, errores: [], mensaje: alcance + nota };
+    const distancia = (otra: number[]) => Math.max(...tuyos.map((v, t) => Math.abs(v - otra[t]!)));
+    const propia = distancia(correcta);
+    const errores =
+      propia > d.nominal * 1e-12 + 1e-9
+        ? reproducen((suya) => distancia(suya) <= unidad / 2 + 1e-9 && distancia(suya) < propia / 2)
+        : [];
+    const aviso = errores.length
+      ? ` Pero tus valores calzan mejor con un error típico que con la cuenta correcta: ${errores.map((e) => e.descripcion).join(' ')} La diferencia entra en la tolerancia, así que no es seguro: revisa esa cuenta o copia la columna con más decimales.`
+      : '';
+    return { ...base, desvio: null, errores, mensaje: alcance + aviso + nota };
   }
 
-  const vistas: { codigo: CodigoDeError; suya: number[] }[] = [];
-  const errores: ErrorTipico[] = [];
-  for (const intento of intentos(caso, d, i, k)) {
-    const suya = construirFlujo(d, intento.i, intento.k, intento.variante).map((fila) => fila[columna]);
-    if (!lejos(suya[primero]!, correcta[primero]!) || tuyos.some((v, t) => lejos(v, suya[t]!))) continue;
-    if (vistas.some((otra) => otra.codigo === intento.codigo && otra.suya.every((v, t) => v === suya[t]))) continue;
-    vistas.push({ codigo: intento.codigo, suya });
-    errores.push({ codigo: intento.codigo, descripcion: intento.descripcion });
-  }
+  const errores = reproducen((suya) => lejos(suya[primero]!, correcta[primero]!) && tuyos.every((v, t) => !lejos(v, suya[t]!)));
 
-  const corrida = tuyos.length > 1 && tuyos.slice(1).every((v, t) => !lejos(v, correcta[t]!));
+  const filaCero = columna === 'saldoInicial' || columna === 'saldoFinal' ? d.nominal : 0;
+  const corrida =
+    tuyos.length > 1 &&
+    [filaCero, ...correcta].slice(0, tuyos.length).every((v, t) => !lejos(tuyos[t]!, v)) &&
+    (primero === 0 || tuyos.some((v) => lejos(v, tuyos[0]!)));
   const desvio = {
     periodo: primero + 1,
     esperado: correcta[primero]!,
@@ -127,7 +148,7 @@ export function comprobar(caso: Caso, columna: Columna, valoresDelAlumno: number
   };
   const donde = `Te desvías desde el periodo ${desvio.periodo}: va ${desvio.esperado.toFixed(2)} y tienes ${desvio.tuyo.toFixed(2)}.`;
   const causa = corrida
-    ? 'Desde tu segundo valor, todo coincide con el periodo anterior: parece que pegaste la fila 0. Empieza en el periodo 1.'
+    ? 'Tus valores son los correctos corridos un periodo: parece que pegaste la fila 0. Empieza en el periodo 1.'
     : errores.length === 0
       ? 'Ningún error típico de la lista reproduce tu columna, así que no se adivina la causa. Abre la cuenta de ese periodo y compárala con tu fórmula.'
       : errores.length === 1

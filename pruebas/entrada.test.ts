@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EJEMPLO, ErrorDeEntrada, resolver, tir, type Caso } from '../src/nucleo';
+import { EJEMPLO, ErrorDeEntrada, leerColumna, resolver, tir, type Caso } from '../src/nucleo';
 
 const malos: [string, unknown, string][] = [
   ['nominal cero', { nominal: 0 }, 'nominal'],
@@ -50,4 +50,16 @@ describe('entradas malas', () => {
     resolver(EJEMPLO);
     expect(EJEMPLO).toEqual(copia);
   });
+});
+
+it.each([
+  ['costos que no son lista', { costos: {} }, 'costos'],
+  ['costo vacío', { costos: [null] }, 'costos[0]'],
+  ['gracia sin periodos', { gracia: { tipo: 'total' } }, 'gracia.periodos'],
+])('uso sin tipos, %s', (_, cambio, campo) => {
+  expect(() => resolver({ ...EJEMPLO, ...(cambio as unknown as Partial<Caso>) })).toThrow(expect.objectContaining({ name: 'ErrorDeEntrada', campo }));
+});
+
+it('leer una línea con muchos espacios es rápido', { timeout: 1000 }, () => {
+  expect(() => leerColumna(`1${' '.repeat(200000)}1`)).toThrow('Fila 1');
 });

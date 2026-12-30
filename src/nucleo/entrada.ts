@@ -75,15 +75,17 @@ export function normalizar(caso: Caso): Datos {
   }
   if (n > MAX_ANIOS * f) throw new ErrorDeEntrada('plazo.vencimiento', `El plazo pasa de ${MAX_ANIOS} años. Acerca el vencimiento.`);
 
-  const g = numero(caso.gracia?.periodos ?? 0, 'gracia.periodos', 0, MAX_ANIOS * 12);
+  const g = numero(caso.gracia ? caso.gracia.periodos : 0, 'gracia.periodos', 0, MAX_ANIOS * 12);
   if (!Number.isInteger(g) || g >= n) {
     throw new ErrorDeEntrada('gracia.periodos', `La gracia es de ${g} periodos y el bono tiene ${n}. Usa un entero menor que ${n}.`);
   }
   if (caso.gracia) unoDe(caso.gracia.tipo, 'gracia.tipo', ['total', 'parcial']);
 
   const costos = caso.costos ?? [];
+  if (!Array.isArray(costos)) throw new ErrorDeEntrada('costos', 'Los costos van en una lista. Deja la lista vacía si no hay.');
   const suma = { emisor: 0, bonista: 0 };
   costos.forEach((costo, i) => {
+    if (!costo) throw new ErrorDeEntrada(`costos[${i}]`, `El costo ${i + 1} está vacío. Complétalo o quítalo de la lista.`);
     const paga = unoDe(costo.paga, `costos[${i}].paga`, ['emisor', 'bonista'] as const);
     suma[paga] += numero(costo.pct, `costos[${i}].pct`, 0, 100);
   });

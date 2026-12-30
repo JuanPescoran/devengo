@@ -12,7 +12,7 @@
 | Tasas y porcentajes entran como `5` para 5 % | Toda la entrada usa la misma unidad que el enunciado de clase | Mezclar fracciones y porcentajes |
 | Colocación opcional, igual al precio | Permite resolver un ejercicio que no la da | Suponer 100 % |
 | Sin periodos irregulares | Cada convención de cupón corto o largo da otro número | Elegir una sin decirlo |
-| Si el vencimiento es fin de mes, los pagos caen en fin de mes | Regla habitual para que febrero no mueva el resto del calendario | Fijar el día numérico |
+| Vencimiento a fin de mes: pagos a fin de mes, o en el día 28, 29 o 30 si así calza la emisión | Los dos calendarios existen y la emisión dice cuál es; si calzan ambos gana el fin de mes | Exigir siempre fin de mes |
 | 30E/360 con base 360 | Regla corta: solo recorta el día 31. Un periodo que cierra a fin de febrero cuenta menos de 180 días | La variante estadounidense de 30/360 |
 | `comprobar` devuelve todas las causas que calzan | Una columna puede no alcanzar para distinguirlas | Elegir la más probable |
 | Columna en negativo se compara sin signo, y se avisa | `PAGO` de Excel devuelve la cuota en negativo | Marcarla como desvío |
@@ -24,3 +24,6 @@
 | `Content-Security-Policy` solo en la versión compilada | El servidor de desarrollo de Vite inyecta código en línea | Permitir `unsafe-inline` |
 | El recorrido con Playwright queda fuera de CI | Tendría que descargar un navegador en cada ejecución | Agregarlo al flujo |
 | Una lámpara que va al cupón desviado | El momento fuerte se ve: la luz viaja hasta tu error | Solo un resplandor sin objeto. Propuesta de Claude |
+| La coma con tres cifras detrás se lee como miles (`1,000` es mil) | Es el formato de Excel en Perú y no se puede distinguir de una coma decimal | Rechazar toda coma sin punto, (lo propuso la revisión): también rechazaría `1,000` |
+| El divisor de la fracción son los días 30E/360 del periodo, aunque no sean 360 / f | La revisión señaló que la víspera de un pago el 31 ya da fracción 1. Es propio de 30E/360; dividir entre 180 puede dar fracciones mayores que 1 | Divisor fijo 360 / f |
+| `comprobar` avisa del error típico que calza mejor aun dentro de la tolerancia, sin darlo por seguro | Con nominales chicos o pocos decimales el error cabe en el redondeo | Callar, o marcarlo como desvío |
