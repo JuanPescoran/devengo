@@ -46,7 +46,7 @@ Si en Excel pusiste 25.00 de interés (5 % / 2), `comprobar` responde que te des
 - Sin `colocacionPct`, el bono se coloca al precio de mercado calculado.
 - La duración modificada es la sensibilidad a la tasa de mercado nominal anual capitalizable en cada pago: `Dmac / (1 + tasa del periodo)`. Es la misma convención de `MDURATION` en Excel.
 - En la gracia total el interés se suma al saldo; en la parcial se paga. La prima se paga en el último periodo, sobre el nominal.
-- Con fechas, los pagos se cuentan hacia atrás desde el vencimiento. Si el vencimiento es fin de mes, todos caen en fin de mes.
+- Con fechas, los pagos se cuentan hacia atrás desde el vencimiento. Si el vencimiento es fin de mes, caen en fin de mes; si la emisión muestra que el calendario es de los días 28, 29 o 30, se respeta ese día.
 - La fracción de periodo usa 30E/360 con base 360 (solo recorta el día 31) y días de calendario con base 365. El interés corrido es lineal sobre el cupón que se pagará; en gracia total es 0.
 
 ## Cómo se comprobó

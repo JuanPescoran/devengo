@@ -28,25 +28,27 @@ export function calendario(emision: string, vencimiento: string, pagosPorAnio: n
   const fin = leerFecha(vencimiento, 'plazo.vencimiento');
   const salto = 12 / pagosPorAnio;
   const esFinDeMes = fin.d === finDeMes(fin.a, fin.m);
-  const atras = (periodos: number): string => {
+  const reglas = esFinDeMes ? [31, fin.d, Math.max(fin.d, inicio.d)] : [fin.d];
+  const atras = (periodos: number, dia = reglas[0]!): string => {
     const total = fin.a * 12 + fin.m - 1 - periodos * salto;
     const a = Math.floor(total / 12);
     const m = total - a * 12 + 1;
-    return aTexto({ a, m, d: esFinDeMes ? finDeMes(a, m) : Math.min(fin.d, finDeMes(a, m)) });
+    return aTexto({ a, m, d: Math.min(dia, finDeMes(a, m)) });
   };
   if (vencimiento <= emision) {
     throw new ErrorDeEntrada('plazo.vencimiento', `El vencimiento (${vencimiento}) tiene que ser posterior a la emisión (${emision}).`);
   }
   const meses = (fin.a - inicio.a) * 12 + fin.m - inicio.m;
   const n = Math.round(meses / salto);
-  if (n < 1 || atras(n) !== emision) {
+  const dia = reglas.find((regla) => atras(n, regla) === emision);
+  if (n < 1 || dia === undefined) {
     const cercana = atras(Math.max(1, n));
     throw new ErrorDeEntrada(
       'plazo.emision',
       `Entre ${emision} y ${vencimiento} no entra un número entero de periodos de ${salto} meses. Cambia la emisión, por ejemplo a ${cercana}. No se calculan periodos irregulares.`,
     );
   }
-  return Array.from({ length: n + 1 }, (_, i) => atras(n - i));
+  return Array.from({ length: n + 1 }, (_, i) => atras(n - i, dia));
 }
 
 /** Días entre dos fechas: 30E/360 con base 360, días de calendario con base 365. */

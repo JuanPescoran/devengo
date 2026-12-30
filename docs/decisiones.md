@@ -12,7 +12,7 @@
 | Tasas y porcentajes entran como `5` para 5 % | Toda la entrada usa la misma unidad que el enunciado de clase | Mezclar fracciones y porcentajes |
 | Colocación opcional, igual al precio | Permite resolver un ejercicio que no la da | Suponer 100 % |
 | Sin periodos irregulares | Cada convención de cupón corto o largo da otro número | Elegir una sin decirlo |
-| Si el vencimiento es fin de mes, los pagos caen en fin de mes | Regla habitual para que febrero no mueva el resto del calendario | Fijar el día numérico |
+| Vencimiento a fin de mes: pagos a fin de mes, o en el día 28, 29 o 30 si así calza la emisión | Los dos calendarios existen y la emisión dice cuál es; si calzan ambos gana el fin de mes | Exigir siempre fin de mes |
 | 30E/360 con base 360 | Regla corta: solo recorta el día 31. Un periodo que cierra a fin de febrero cuenta menos de 180 días | La variante estadounidense de 30/360 |
 | `comprobar` devuelve todas las causas que calzan | Una columna puede no alcanzar para distinguirlas | Elegir la más probable |
 | Columna en negativo se compara sin signo, y se avisa | `PAGO` de Excel devuelve la cuota en negativo | Marcarla como desvío |

@@ -49,3 +49,15 @@ describe('valuación entre fechas de pago', () => {
     expect(() => resolver({ ...EJEMPLO, fechaValuacion: '2026-04-15' })).toThrow('fechas de emisión');
   });
 });
+
+describe('fines de mes desiguales', () => {
+  it.each([
+    ['2025-12-30', '2030-06-30', '2026-06-30', '2026-12-30'],
+    ['2026-08-28', '2027-08-28', '2027-02-28', '2027-08-28'],
+    ['2026-08-30', '2028-02-29', '2027-02-28', '2027-08-30'],
+    ['2026-06-30', '2027-06-30', '2026-12-31', '2027-06-30'],
+  ])('de %s a %s', (emision, vencimiento, primero, segundo) => {
+    const r = resolver({ ...EJEMPLO, plazo: { emision, vencimiento, pagosPorAnio: 2 } });
+    expect(r.flujo.slice(0, 2).map((f) => f.fecha)).toEqual([primero, segundo]);
+  });
+});
