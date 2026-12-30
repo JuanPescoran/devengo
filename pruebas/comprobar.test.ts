@@ -112,3 +112,22 @@ describe('leerColumna', () => {
     expect(() => leerColumna(texto)).toThrow(mensaje);
   });
 });
+
+describe('fila 0', () => {
+  const frances: Caso = { ...EJEMPLO, metodo: 'frances' };
+  it.each<[string, Caso, Columna, number[]]>([
+    ['flujo sin el principal', EJEMPLO, 'flujo', Array(10).fill(24.7)],
+    ['sin la prima', { ...EJEMPLO, primaPct: 1 }, 'prima', Array(10).fill(0)],
+    ['sin amortizar', EJEMPLO, 'saldoFinal', Array(10).fill(1000)],
+    ['solo la celda 1 mal', EJEMPLO, 'interes', [25, ...Array(9).fill(24.7)]],
+    ['cuota inventada en la celda 1', frances, 'cuota', [999, ...Array(9).fill(114.08)]],
+  ])('no la diagnostica: %s', (_, caso, cual, valores) => {
+    expect(comprobar(caso, cual, valores).mensaje).not.toContain('fila 0');
+  });
+
+  it('la reconoce aunque el desvío empiece después de la gracia', () => {
+    const c = comprobar(conGracia, 'amortizacion', [0, ...columna(conGracia, 'amortizacion').slice(0, 9)]);
+    expect(c.desvio!.periodo).toBe(3);
+    expect(c.mensaje).toContain('fila 0');
+  });
+});
