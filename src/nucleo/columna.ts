@@ -16,7 +16,7 @@ export function leerColumna(texto: string): number[] {
     limpio = limpio.replace(/^([-−])\s*/, '-');
     if (limpio === '-' && linea.trim() !== '') return 0;
     if (limpio === '') throw fallo('está vacía. Escribe 0 si ese periodo vale cero, y quita el encabezado.');
-    if (!/^-?(\d+|\d{1,3}(,\d{3})+|\d{1,3}( \d{3})+)(\.\d+)?$/.test(limpio)) {
+    if (!/^-?(\d+|[1-9]\d{0,2}(,\d{3})+|[1-9]\d{0,2}( \d{3})+)(\.\d+)?$/.test(limpio)) {
       throw fallo(`«${linea.trim()}» no es un número. Usa punto decimal y copia solo los valores, sin encabezado ni %.`);
     }
     const valor = Number(limpio.replace(/[, ]/g, ''));

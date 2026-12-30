@@ -42,6 +42,11 @@ describe('explicar', () => {
     for (const que of indicadores) comprobarCuenta(explicar(r, que), que);
   });
 
+  it('también con tasa cupón cero', () => {
+    const r = resolver({ ...corto, metodo: 'frances', cupon: { tipo: 'efectiva', pct: 0 } });
+    for (const fila of r.flujo) for (const columna of COLUMNAS) comprobarCuenta(explicar(r, { periodo: fila.periodo, columna }), columna);
+  });
+
   it('abrevia las sumas largas', () => {
     const r = resolver({ ...EJEMPLO, plazo: { anios: 30, pagosPorAnio: 12 } });
     expect(explicar(r, 'precio').sustitucion).toContain('…');

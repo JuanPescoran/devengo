@@ -118,6 +118,7 @@ export function comprobar(caso: Caso, columna: Columna, valoresDelAlumno: number
     errores.push({ codigo: intento.codigo, descripcion: intento.descripcion });
   }
 
+  const corrida = tuyos.length > 1 && tuyos.slice(1).every((v, t) => !lejos(v, correcta[t]!));
   const desvio = {
     periodo: primero + 1,
     esperado: correcta[primero]!,
@@ -125,8 +126,9 @@ export function comprobar(caso: Caso, columna: Columna, valoresDelAlumno: number
     diferencia: tuyos[primero]! - correcta[primero]!,
   };
   const donde = `Te desvías desde el periodo ${desvio.periodo}: va ${desvio.esperado.toFixed(2)} y tienes ${desvio.tuyo.toFixed(2)}.`;
-  const causa =
-    errores.length === 0
+  const causa = corrida
+    ? 'Desde tu segundo valor, todo coincide con el periodo anterior: parece que pegaste la fila 0. Empieza en el periodo 1.'
+    : errores.length === 0
       ? 'Ningún error típico de la lista reproduce tu columna, así que no se adivina la causa. Abre la cuenta de ese periodo y compárala con tu fórmula.'
       : errores.length === 1
         ? errores[0]!.descripcion
