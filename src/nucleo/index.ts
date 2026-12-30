@@ -1,4 +1,5 @@
 export { leerColumna, unidadEscrita } from './columna';
+export { conMiles } from './nombres';
 export { comprobar, type CodigoDeError, type Comprobacion, type ErrorTipico } from './comprobar';
 export { ErrorDeEntrada } from './errores';
 export { EJEMPLO } from './ejemplo';

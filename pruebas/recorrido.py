@@ -35,6 +35,8 @@ with tempfile.TemporaryDirectory() as raiz:
             pagina.wait_for_selector('.cupon')
             sin_desborde = lambda: pagina.evaluate('document.documentElement.scrollWidth') <= ancho
             assert sin_desborde()
+            assert 'Principal' in pagina.locator('.impreso').first.inner_text()
+            assert pagina.locator('.resumen-flujo').is_visible() == (ancho >= 900)
             boton = pagina.get_by_role('button', name='Comparar con mi Excel').bounding_box()
             assert boton['y'] + boton['height'] <= alto, 'el botón principal no entra en la primera pantalla'
 
@@ -61,6 +63,11 @@ with tempfile.TemporaryDirectory() as raiz:
             pagina.get_by_role('button', name='Poner un ejemplo con error').click()
             pagina.get_by_role('button', name='Buscar mi fila').click()
             assert 'entre 2' in pagina.locator('.veredicto').inner_text()
+
+            pagina.get_by_role('button', name='Comparar con mi Excel').click()
+            pagina.get_by_label('Pega la columna').fill('25\n25')
+            pagina.get_by_role('button', name='Buscar mi fila').click()
+            assert 'revisa' in pagina.locator('.veredicto h2').inner_text()
 
             pagina.get_by_label('Valor nominal').fill('')
             pagina.get_by_role('button', name='Calcular este bono').click()

@@ -1,4 +1,4 @@
-import { ErrorDeEntrada, type Capitalizacion, type Caso, type Metodo, type Tasa } from '../nucleo';
+import { conMiles, ErrorDeEntrada, type Capitalizacion, type Caso, type Metodo, type Tasa } from '../nucleo';
 
 export interface CamposTasa {
   tipo: Tasa['tipo'];
@@ -34,7 +34,7 @@ const tasaACampos = (t: Tasa): CamposTasa => ({
 export function aCampos(caso: Caso): Campos {
   const { plazo } = caso;
   return {
-    nominal: String(caso.nominal),
+    nominal: conMiles(String(caso.nominal)),
     modoPlazo: 'anios' in plazo ? 'anios' : 'fechas',
     anios: 'anios' in plazo ? String(plazo.anios) : '',
     emision: 'emision' in plazo ? plazo.emision : '',
@@ -56,10 +56,10 @@ export function aCampos(caso: Caso): Campos {
 function numero(texto: string, campo: string, nombre: string): number {
   const limpio = texto.trim();
   if (limpio === '') throw new ErrorDeEntrada(campo, `Falta un dato: ${nombre}. Escribe un número.`);
-  if (!/^-?(\d+(\.\d*)?|\.\d+)$/.test(limpio)) {
-    throw new ErrorDeEntrada(campo, `En ${nombre} escribiste «${limpio}». Escribe solo el número, con punto decimal y sin separador de miles.`);
+  if (!/^-?((\d+|[1-9]\d{0,2}(,\d{3})+)(\.\d*)?|\.\d+)$/.test(limpio)) {
+    throw new ErrorDeEntrada(campo, `En ${nombre} escribiste «${limpio}». Usa punto decimal y, si quieres, coma de miles: 1,000.50.`);
   }
-  return Number(limpio);
+  return Number(limpio.replace(/,/g, ''));
 }
 
 function tasa(c: CamposTasa, campo: string, nombre: string): Tasa {

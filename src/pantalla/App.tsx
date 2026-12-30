@@ -7,7 +7,9 @@ import { Formulario } from './Formulario';
 import { aCampos, aCaso, type Campos } from './formulario';
 import { Logo } from './Logo';
 import { Mesa } from './Mesa';
+import { Resumen } from './Resumen';
 import { Tabla } from './Tabla';
+import { titular } from './veredicto';
 
 const VACIO: Campos = {
   ...aCampos(EJEMPLO),
@@ -28,6 +30,7 @@ export function App() {
   const [caso, setCaso] = useState<Caso | null>(EJEMPLO);
   const [campos, setCampos] = useState(() => aCampos(EJEMPLO));
   const [error, setError] = useState<ErrorDeEntrada | null>(null);
+  const [errorTasa, setErrorTasa] = useState('');
   const [abierta, setAbierta] = useState<Que | null>(null);
   const [comparando, setComparando] = useState(false);
   const [pegado, setPegado] = useState<Pegado>({ columna: 'interes', texto: '' });
@@ -39,6 +42,7 @@ export function App() {
     setCaso(nuevo);
     setJuicio(null);
     setError(null);
+    setErrorTasa('');
   };
 
   const intentar = (c: Campos) => {
@@ -64,7 +68,7 @@ export function App() {
       poner(nuevo);
     } catch (e) {
       if (!(e instanceof ErrorDeEntrada)) throw e;
-      setError(e);
+      setErrorTasa(e.message);
     }
   };
 
@@ -95,8 +99,8 @@ export function App() {
                 <span>ver la cuenta</span>
               </button>
               {juicio && (
-                <div className={`veredicto${juicio.c.desvio ? ' mal' : ''}`} role="status" ref={veredicto} tabIndex={-1}>
-                  <h2>{juicio.c.desvio ? `Periodo ${juicio.c.desvio.periodo}: aquí se torció` : 'Sin desvíos'}</h2>
+                <div className={`veredicto ${titular(juicio.c).tono}`} role="status" ref={veredicto} tabIndex={-1}>
+                  <h2>{titular(juicio.c).titulo}</h2>
                   <p>
                     {NOMBRES[juicio.columna]}. {juicio.c.mensaje}
                   </p>
@@ -112,6 +116,7 @@ export function App() {
                   </div>
                 </div>
               )}
+              {!juicio && <Resumen r={r} alAbrir={(periodo) => setAbierta({ periodo, columna: 'valorPresente' })} />}
               <Mesa
                 r={r}
                 juicio={juicio?.c ?? null}
@@ -125,6 +130,11 @@ export function App() {
                   </span>
                   <input type="range" min={0} max={tope} step={0.25} value={tasa} aria-valuetext={`${tasa} por ciento`} onChange={(e) => moverTasa(Number(e.target.value))} />
                 </label>
+                {errorTasa && (
+                  <p className="error" role="alert">
+                    {errorTasa}
+                  </p>
+                )}
                 <button type="button" className="principal" onClick={() => setComparando(true)}>
                   Comparar con mi Excel
                 </button>

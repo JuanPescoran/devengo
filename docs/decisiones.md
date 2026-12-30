@@ -27,3 +27,7 @@
 | La coma con tres cifras detrás se lee como miles (`1,000` es mil) | Es el formato de Excel en Perú y no se puede distinguir de una coma decimal | Rechazar toda coma sin punto, (lo propuso la revisión): también rechazaría `1,000` |
 | El divisor de la fracción son los días 30E/360 del periodo, aunque no sean 360 / f | La revisión señaló que la víspera de un pago el 31 ya da fracción 1. Es propio de 30E/360; dividir entre 180 puede dar fracciones mayores que 1 | Divisor fijo 360 / f |
 | `comprobar` avisa del error típico que calza mejor aun dentro de la tolerancia, sin darlo por seguro | Con nominales chicos o pocos decimales el error cabe en el redondeo | Callar, o marcarlo como desvío |
+| El cupón grande lleva impreso cupón, principal, lo que paga y lo que vale hoy | Sin eso era un bloque vacío | Dejar solo el monto. Pedido del encargo |
+| En computadora, una tabla corta del flujo bajo el botón | Llena el hueco y muestra que el precio es la suma | La cuenta del cupón fija al costado, que ya abre al tocar |
+| En un celular, los cupones chicos van en fila y miden unos 30 px | Así el cupón grande tiene sitio para lo impreso | Botones de 44 px en dos filas |
+| Cifras con coma de miles, y la coma de miles se acepta al escribir | Así se escriben en el Perú | Rechazarla en el formulario |

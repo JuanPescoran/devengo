@@ -43,13 +43,16 @@ function acomodar(pesos: number[], ancho: number, k: number, minimo: number, hue
 
 /** Acomoda cuadrados de área proporcional al peso dentro de un ancho y, si se puede, de un alto. */
 export function disponer(pesos: number[], ancho: number, alto: number): Lamina {
-  const minimo = pesos.length > 16 ? 32 : 44;
-  const hueco = pesos.length > 16 ? 5 : 8;
+  const apretado = ancho < 420 && pesos.length > 8 && pesos.length <= 16;
+  const minimo = apretado ? 30 : pesos.length > 16 ? 32 : 44;
+  const hueco = apretado ? 4 : pesos.length > 16 ? 5 : 8;
   let bajo = 0;
   let tope = Math.min(ancho, alto) / Math.sqrt(Math.max(1e-9, ...pesos));
   for (let i = 0; i < 40; i++) {
     const medio = (bajo + tope) / 2;
-    if (acomodar(pesos, ancho, medio, minimo, hueco).alto <= alto) bajo = medio;
+    const prueba = acomodar(pesos, ancho, medio, minimo, hueco);
+    const filas = new Set(prueba.piezas.map((p) => p.y + p.celda)).size;
+    if (prueba.alto <= alto && (!apretado || filas <= 2)) bajo = medio;
     else tope = medio;
   }
   return acomodar(pesos, ancho, bajo, minimo, hueco);
@@ -62,10 +65,15 @@ export interface Grupo {
   hasta: number;
   flujo: number;
   valor: number;
+  interes: number;
+  principal: number;
+  prima: number;
 }
 
 /** Junta periodos seguidos cuando son demasiados para tocarlos uno por uno. */
-export function agrupar(filas: { periodo: number; flujo: number; valorPresente: number }[]): Grupo[] {
+export function agrupar(
+  filas: { periodo: number; flujo: number; valorPresente: number; cuota: number; amortizacion: number; prima: number }[],
+): Grupo[] {
   const salto = Math.ceil(filas.length / MAX_PIEZAS);
   const grupos: Grupo[] = [];
   for (let i = 0; i < filas.length; i += salto) {
@@ -75,7 +83,15 @@ export function agrupar(filas: { periodo: number; flujo: number; valorPresente: 
       hasta: parte[parte.length - 1]!.periodo,
       flujo: parte.reduce((s, f) => s + f.flujo, 0),
       valor: parte.reduce((s, f) => s + f.valorPresente, 0),
+      interes: parte.reduce((s, f) => s + f.cuota - f.amortizacion, 0),
+      principal: parte.reduce((s, f) => s + f.amortizacion, 0),
+      prima: parte.reduce((s, f) => s + f.prima, 0),
     });
   }
   return grupos;
+}
+
+/** Periodos de la tabla corta: los primeros y el último. */
+export function periodosCortos(total: number): number[] {
+  return total <= 4 ? Array.from({ length: total }, (_, i) => i + 1) : [1, 2, 3, total];
 }

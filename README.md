@@ -6,7 +6,7 @@ Nació de un proyecto universitario en grupo. Esta versión está escrita desde 
 
 ![La lámpara señala el cupón donde se desvió la columna pegada](docs/captura.png)
 
-Cada cupón es un pago: su área es lo que paga y su parte encendida es lo que vale hoy. Al mover la tasa de mercado se apagan todos a la vez. Al tocar uno se abre su cuenta. «Comparar con mi Excel» recibe tu columna y señala el cupón donde te desviaste.
+Cada cupón es un pago: su área es lo que paga y su parte encendida es lo que vale hoy. Los cupones con espacio traen impreso cuánto es cupón, cuánto principal y cuánto vale hoy. Al mover la tasa de mercado, la luz de todos cambia a la vez. Al tocar uno se abre su cuenta. «Comparar con mi Excel» recibe tu columna y señala el cupón donde te desviaste; si todo entra en el margen de redondeo pero un error típico calza mejor, te avisa.
 
 ## Cómo probarlo
 
@@ -31,12 +31,12 @@ python pruebas/recorrido.py
 
 ## El cálculo, con un ejemplo
 
-Bono bullet de 1000, cupón TEA 5 %, mercado TEA 6 %, pagos semestrales durante 5 años.
+Bono bullet de 1,000, cupón TEA 5 %, mercado TEA 6 %, pagos semestrales durante 5 años.
 
 1. Tasa cupón del semestre: `(1 + 5%)^(1/2) − 1 = 2.469508%`. No es 5 % / 2.
 2. Tasa de mercado del semestre: `(1 + 6%)^(1/2) − 1 = 2.956301%`.
-3. Cupón: `1000 × 2.469508% = 24.695077`. En el periodo 10 se pagan 1024.695077.
-4. Precio: `24.695077/1.02956301^1 + 24.695077/1.02956301^2 + … + 1024.695077/1.02956301^10 = 958.3827`.
+3. Cupón: `1,000 × 2.469508% = 24.695077`. En el periodo 10 se pagan 1,024.695077.
+4. Precio: `24.695077/1.02956301^1 + 24.695077/1.02956301^2 + … + 1,024.695077/1.02956301^10 = 958.3827`.
 5. Duración de Macaulay: `Σ t × VP_t / (precio × 2) = 4.4779` años. Modificada: `4.4779 / 1.02956301 = 4.3493`.
 6. Con colocación al 99 %, costos del bonista 0.5 % y del emisor 0.75 %: el bonista paga 995, el emisor recibe 982.5, la TREA es 5.1173 % y la TCEA 5.4138 %.
 
@@ -48,7 +48,7 @@ Si en Excel pusiste 25.00 de interés (5 % / 2), `comprobar` responde que te des
 |---|---|
 | `resolver(caso)` | Flujo, precio, duraciones, convexidad, TREA, TCEA y, con fechas, precio sucio, interés corrido y precio limpio |
 | `explicar(resultado, que)` | Fórmula, fórmula con valores y resultado de una celda o de un indicador |
-| `comprobar(caso, columna, valores, tolerancia)` | Primer periodo que se desvía y qué error típico reproduce tu columna |
+| `comprobar(caso, columna, valores, tolerancia?)` | Primer periodo que se desvía y qué error típico reproduce tu columna |
 | `leerColumna(texto)` | Los números de una columna copiada de Excel |
 
 ## Convenciones
@@ -76,13 +76,13 @@ Además, con casos generados al azar (`fast-check`): el saldo termina en 0, se a
 
 - La pantalla necesita servirse por HTTP (`npm run dev` o GitHub Pages): abrir `dist/index.html` con doble clic no funciona.
 - Con más de 48 periodos, cada pieza de la lámina junta varios cupones; la tabla los muestra uno por uno. Los pagos muy pequeños se dibujan agrandados para poder tocarlos, y la lámina lo avisa.
-- La pantalla compara con una tolerancia de 0.01 y no permite cambiarla.
+- La pantalla usa la tolerancia automática de `comprobar` y no permite cambiarla.
 - No calcula impuestos, inflación, tasa flotante, redención anticipada ni periodos irregulares. No trae datos de mercado ni da consejo de inversión.
 - TCEA y TREA están definidas en el [Reglamento de Gestión de Conducta de Mercado (Res. SBS 3274-2017)](https://www.bn.com.pe/transparenciabn/transparencia-financiera/Res-SBS-3274-2017-Reglamento-Gestion-Conducta-Mercado.pdf) para préstamos y depósitos. Aplicarlas a un bono es una analogía de clase.
 - `comprobar` solo reconoce una lista cerrada de errores, de uno en uno: tasa efectiva dividida entre los pagos por año, nominal tratada como efectiva, capitalización equivocada, gracia total sin capitalizar, amortizar sobre el nominal y descontar un periodo corrido. Dos errores a la vez, o cualquier otro, se informan como desvío sin causa.
-- Sin `tolerancia`, `comprobar` acepta por celda lo mayor entre el nominal × 0.00001 (0.01 para un nominal de 1000) y una unidad del último decimal que escribiste. Si todo entra ahí pero un error típico reproduce mejor tus valores, lo avisa sin darlo por seguro; con pocos decimales ese aviso puede salirte aunque hayas calculado bien. Si redondeaste a céntimos en cada paso, en plazos largos la diferencia acumulada puede pasar la tolerancia.
-- La columna pegada usa punto decimal y empieza en el periodo 1. La coma se lee como separador de miles: `24,695` es 24695.
-- Las tasas van de 0 a 1000 %: no se admiten negativas. El plazo llega a 100 años.
+- Sin `tolerancia`, `comprobar` acepta por celda lo mayor entre el nominal × 0.00001 (0.01 para un nominal de 1,000) y una unidad del último decimal que escribiste. Si todo entra ahí pero un error típico reproduce mejor tus valores, lo avisa sin darlo por seguro; con pocos decimales ese aviso puede salirte aunque hayas calculado bien. Si redondeaste a céntimos en cada paso, en plazos largos la diferencia acumulada puede pasar la tolerancia.
+- La columna pegada usa punto decimal y empieza en el periodo 1. La coma se lee como separador de miles: `24,695` es 24,695 y no 24.695.
+- Las tasas van de 0 a 1,000 %: no se admiten negativas. El plazo llega a 100 años.
 - Los números son de coma flotante, pensados para estudiar, no para liquidar operaciones.
 
 ## Licencia

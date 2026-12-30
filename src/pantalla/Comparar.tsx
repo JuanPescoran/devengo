@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { comprobar, ErrorDeEntrada, leerColumna, COLUMNAS, type Caso, type Columna, type Comprobacion } from '../nucleo';
-import { NOMBRES } from './formato';
+import { cifra, NOMBRES } from './formato';
 import { Hoja } from './Hoja';
 
 export interface Pegado {
@@ -33,7 +33,7 @@ export function Comparar({
     }
   };
   const ejemplo = () => {
-    const texto = Array.from({ length: Math.min(periodos, 12) }, () => String(Math.round((caso.nominal * caso.cupon.pct) / caso.plazo.pagosPorAnio) / 100)).join('\n');
+    const texto = Array.from({ length: Math.min(periodos, 12) }, () => cifra((caso.nominal * caso.cupon.pct) / 100 / caso.plazo.pagosPorAnio)).join('\n');
     alPegar({ columna: 'interes', texto });
     setError('');
   };

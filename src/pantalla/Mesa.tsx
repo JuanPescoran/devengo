@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import type { Comprobacion, Resultado } from '../nucleo';
 import { agrupar, disponer } from './disposicion';
 import { cifra } from './formato';
+import { titular } from './veredicto';
 
 export function Mesa({
   r,
@@ -39,7 +40,7 @@ export function Mesa({
     : { x: medida.ancho * 0.72, y: 0 };
 
   return (
-    <div className={`mesa${objetivo >= 0 ? ' juzgando' : ''}${juicio && !juicio.desvio ? ' calza' : ''}`}>
+    <div className={`mesa${objetivo >= 0 ? ' juzgando' : ''}${juicio && titular(juicio).tono === 'bien' ? ' calza' : ''}`}>
       <div className="foco" aria-hidden="true" style={{ transform: `translate(${lampara.x}px, ${lampara.y}px)` }} />
       <div className="haz" aria-hidden="true" style={{ transform: `translateX(${lampara.x}px)`, height: Math.max(0, lampara.y - 20) }} />
       <div className="lampara" aria-hidden="true" style={{ transform: `translateX(${Math.min(Math.max(lampara.x, 30), medida.ancho - 30)}px)` }}>
@@ -64,14 +65,47 @@ export function Mesa({
                     height: p.celda,
                     filter: `drop-shadow(0 2px 0 rgb(132 78 84 / 0.9)) drop-shadow(${((cx - lampara.x) / 45).toFixed(1)}px 7px 5px rgb(1 3 16 / 0.75))`,
                   }}
-                  aria-label={`${nombre}: paga ${cifra(g.flujo)}, hoy vale ${cifra(g.valor)}${i === objetivo ? '. Aquí te desviaste' : ''}`}
+                  aria-label={`${nombre}: paga ${cifra(g.flujo)}, de eso ${cifra(g.interes)} es cupón y ${cifra(g.principal)} principal${g.prima ? ` más ${cifra(g.prima)} de prima` : ''}; hoy vale ${cifra(g.valor)}${i === objetivo ? '. Aquí te desviaste' : ''}`}
                   onClick={() => alAbrir(i === objetivo ? desvio! : g.desde)}
                 >
                   <span className="papel" style={{ width: p.lado, height: p.lado }}>
                     <span className="encendido" style={{ height: `${parte * 100}%` }} />
                     <span className="trama" />
-                    {p.lado >= 30 && <span className="numero">{g.desde}</span>}
-                    {p.lado >= 92 && <span className="monto">{cifra(g.flujo)}</span>}
+                    {p.lado >= 112 ? (
+                      <span className={`impreso${p.lado >= 290 ? ' ancho' : ''}`}>
+                        <span className="rubro">
+                          {g.desde === g.hasta ? `Cupón ${g.desde} de ${r.periodos}` : `Cupones ${g.desde} a ${g.hasta}`}
+                        </span>
+                        <span className="partes">
+                          <span>
+                            Cupón <b>{cifra(g.interes)}</b>
+                          </span>
+                          <span>
+                            Principal <b>{cifra(g.principal)}</b>
+                          </span>
+                          {g.prima > 0 && (
+                            <span>
+                              Prima <b>{cifra(g.prima)}</b>
+                            </span>
+                          )}
+                        </span>
+                        <span className="totales">
+                          {p.lado >= 150 && (
+                            <span>
+                              Paga <b>{cifra(g.flujo)}</b>
+                            </span>
+                          )}
+                          <span>
+                            Vale hoy <b>{cifra(g.valor)}</b>
+                          </span>
+                        </span>
+                      </span>
+                    ) : (
+                      <>
+                        {p.lado >= 24 && <span className="numero">{g.desde}</span>}
+                        {p.lado >= 70 && <span className="monto">{cifra(g.flujo)}</span>}
+                      </>
+                    )}
                   </span>
                 </button>
               </li>

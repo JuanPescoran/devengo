@@ -145,10 +145,29 @@ a.principal { display: inline-flex; align-items: center; justify-content: center
     repeating-radial-gradient(circle at 0 0, #0000 0 5px, #fff9 5px 6px),
     repeating-radial-gradient(circle at 100% 100%, #0000 0 7px, #000b 7px 8px);
 }
-.numero, .monto { position: absolute; left: 7px; font-variant-numeric: tabular-nums; border-radius: 4px; background: var(--tinta); color: var(--texto); line-height: 1.25; padding: 0 4px; }
-.numero { top: 4px; font-size: 0.75rem; }
+.numero, .monto { position: absolute; left: 5px; font-variant-numeric: tabular-nums; border-radius: 4px; background: var(--tinta); color: var(--texto); line-height: 1.25; padding: 0 4px; }
+.numero { top: 3px; font-size: 0.75rem; }
 .monto { bottom: 6px; font-size: 0.85rem; }
 .trama::after { content: ''; position: absolute; inset: 7px 8px; border: 1px solid #fff; border-radius: 3px; }
+.impreso { position: absolute; inset: 6px 9px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 0.75rem; line-height: 1.25; color: var(--texto); font-variant-numeric: tabular-nums; }
+.impreso > span { border-radius: 6px; background: rgb(8 12 34 / 0.9); padding: 3px 6px; }
+.impreso b { font-family: 'Fraunces Variable', Georgia, serif; font-size: 0.82rem; }
+.rubro { align-self: flex-start; }
+.partes, .totales { display: grid; }
+.partes > span, .totales > span { display: flex; justify-content: space-between; gap: 6px; white-space: nowrap; }
+.partes > span + span { border-top: 1px dashed var(--borde); }
+.totales { border: 1px solid var(--luz); }
+.ancho { inset: 14px 18px; font-size: 1rem; }
+.ancho b { font-size: 1.5rem; }
+.ancho > span { padding: 8px 14px; }
+.ancho .partes { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 14px; margin-block: auto; }
+.ancho .partes > span { flex-direction: column; align-items: center; }
+.ancho .partes > span + span { border-top: 0; border-left: 2px dashed var(--borde); padding-left: 10px; }
+.ancho .totales > span { align-items: baseline; }
+.juzgando .cupon .impreso { opacity: 0.5; }
+.juzgando .cupon.señalado .impreso { opacity: 1; }
+.veredicto.ojo { border-color: var(--luz-alta); border-style: dashed; }
+.resumen-flujo { display: none; }
 .vacio .papel { background: none; border: 2px dashed var(--borde); mask: none; }
 .cupon:hover .papel { transform: translateY(-3px) rotate(-1.5deg); }
 .cupon:active .papel { transform: translateY(2px) scale(0.95); }
@@ -243,6 +262,14 @@ footer { margin-top: 2.5rem; padding-bottom: 2rem; color: var(--suave); font-siz
   .precio { grid-row: 2; }
   .mandos { grid-row: 3; }
   .veredicto { grid-row: 4; }
+  .resumen-flujo { display: table; grid-column: 1; grid-row: 4; font-size: 0.85rem; }
+  .resumen-flujo caption { text-align: left; font-weight: 650; padding-bottom: 0.3rem; }
+  .resumen-flujo th, .resumen-flujo td { padding: 0.1rem 0; border-bottom: 1px solid #222c66; position: static; background: none; }
+  .resumen-flujo tbody tr th, .resumen-flujo tbody tr:nth-child(odd) td { background: none; }
+  .resumen-flujo thead th { padding: 0.1rem 0; font-size: 0.75rem; }
+  .resumen-flujo tr > :first-child { text-align: left; }
+  .resumen-flujo button { min-height: 28px; min-width: 40px; padding: 0 0.5rem; box-shadow: none; }
+  .resumen-flujo tfoot th, .resumen-flujo tfoot td { color: var(--luz-alta); border: 0; padding-top: 0.3rem; }
   .mandos { gap: 1rem; margin-top: 0.6rem; }
   .portada > .mesa:not(.vacia) { grid-column: 2; grid-row: 1 / span 4; align-self: stretch; }
   .lamina { height: auto; min-height: min(620px, calc(100svh - 110px)); }
