@@ -17,7 +17,7 @@
   "dependencies": {
     "@fontsource/gabarito": "^6.0.1",
     "@fontsource/gochi-hand": "^6.0.0",
-    "domino-calculo": "https://github.com/JuanPescoran/domino-calculo/releases/download/v1.1.0/domino-calculo-1.1.0.tgz",
+    "domino-calculo": "https://github.com/JuanPescoran/domino-calculo/releases/download/v1.1.1/domino-calculo-1.1.1.tgz",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.188.0"
