@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#080c22"/>
-  <g transform="translate(3.200 3.200) scale(0.800)" color="#ffc078">
-    <path fill="none" stroke="currentColor" stroke-width="3.500" stroke-linejoin="round" d="M5.500 3.500H26.500V11a5 5 0 0 0 0 10v7.500H5.500V21a5 5 0 0 0 0-10Z"/>
-    <path fill="currentColor" d="M5.500 21 26.500 15v13.500H5.500Z"/>
+  <rect width="32" height="32" rx="7" fill="#0a5f69"/>
+  <rect x="4.500" y="6.500" width="8.500" height="19" rx="2" fill="#fdf6e3"/>
+  <circle cx="8.750" cy="11" r="1.500" fill="#12302f"/><path d="M6.300 16h4.900" stroke="#12302f" stroke-width="1.200" stroke-linecap="round"/><circle cx="8.750" cy="21" r="1.500" fill="#12302f"/>
+  <g transform="rotate(38 17 25.500)">
+    <rect x="14.500" y="6.500" width="8.500" height="19" rx="2" fill="#d3261c"/>
+    <circle cx="18.750" cy="11" r="1.500" fill="#fdf6e3"/><path d="M16.300 16h4.900" stroke="#fdf6e3" stroke-width="1.200" stroke-linecap="round"/><circle cx="18.750" cy="21" r="1.500" fill="#fdf6e3"/>
   </g>
 </svg>
