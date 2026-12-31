@@ -21,7 +21,7 @@ export function crearEscenario(o: Opciones) {
   r.toneMapping = THREE.NeutralToneMapping;
   r.toneMappingExposure = 0.92;
   r.shadowMap.enabled = true;
-  r.shadowMap.type = THREE.PCFSoftShadowMap;
+  r.shadowMap.type = THREE.PCFShadowMap;
   const escena = new THREE.Scene();
   const camara = new THREE.PerspectiveCamera(26, 1, 0.1, 400);
   const pm = new THREE.PMREMGenerator(r);
