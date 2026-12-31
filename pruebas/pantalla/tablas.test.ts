@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { corregir, fichasDe } from '../../src/pantalla/tablas';
+import { corregir, fichasDe, queRevisar } from '../../src/pantalla/tablas';
 import { comprobarPago, leerCronograma, type Eleccion } from 'domino-calculo';
 import { credito, cronogramaDe, textoDe } from '../ayuda';
 
@@ -48,5 +48,19 @@ describe('la hoja corregida', () => {
 
   it('sin cronograma nuevo no hay hoja', () => {
     expect(corregir(juzgar(undefined))).toEqual([]);
+  });
+});
+
+describe('qué volver a copiar', () => {
+  const revisar = (cambia: (texto: string) => string) => queRevisar(juzgar(cambia(textoDe('paita-menos-plazo'))).dudas);
+
+  it('no pide nada si todo se copió bien, aunque las columnas vengan en otro orden', () => {
+    expect(revisar((t) => t)).toEqual([]);
+    expect(revisar((t) => t.split('\n').map((l) => { const c = l.split('\t'); return [c[0], c[1], c[2], c[6], c[4], c[5], c[3], c[7]].join('\t'); }).join('\n'))).toEqual([]);
+  });
+
+  it('dice qué cuota y por qué', () => {
+    expect(revisar((t) => t.replace('87.91', '97.91'))).toEqual(['En el cronograma nuevo, las cifras de la cuota 16 no suman.']);
+    expect(revisar((t) => t.replace('03/05/2022', '31/02/2022'))[0]).toBe('En el cronograma nuevo, la fecha de la cuota 15 no existe o no calza con su interés.');
   });
 });
