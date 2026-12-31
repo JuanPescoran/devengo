@@ -1,4 +1,4 @@
-import { centimos, comprobarPago, hallarTasa, montoPara, recalcular, totalDe, type Cronograma, type Cuota, type Pago } from '../prestamo';
+import { centimos, comprobarPago, hallarTasa, montoPara, recalcular, totalDe, type Cronograma, type Cuota, type Pago } from 'domino-calculo';
 
 const [PRESTAMO, CUOTAS, TEA, SEGURO] = [8000, 36, 0.1594, 0.003];
 export const FECHA = '2026-12-22';

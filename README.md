@@ -1,12 +1,21 @@
 # <img src="public/favicon.svg" width="28" alt=""> Dominó
 
-[![CI](https://github.com/JuanPescoran/devengo/actions/workflows/ci.yml/badge.svg)](https://github.com/JuanPescoran/devengo/actions/workflows/ci.yml)
+[![CI](https://github.com/JuanPescoran/domino/actions/workflows/ci.yml/badge.svg)](https://github.com/JuanPescoran/domino/actions/workflows/ci.yml)
 
 Adelantaste plata a tu préstamo. Dominó te dice si el banco la aplicó bien, cuánto pagarías de más si no, y qué escribir en tu reclamo. Todo se calcula en tu equipo.
 
 ![Las fichas de un préstamo: diez cayeron con un pago anticipado](docs/captura.png)
 
-[Demo](https://juanpescoran.github.io/devengo/) · **In English:** checks whether a Peruvian bank applied a loan prepayment correctly. Paste the old and new payment schedules; it works out the rate, finds what went wrong (unapplied payment, missing principal, a rate increase, days charged twice…) and drafts the claim. No column mapping needed: it recognises them by arithmetic. TypeScript core, React, three.js; nothing leaves the browser.
+[Demo](https://juanpescoran.github.io/domino/) · **In English:** checks whether a Peruvian bank applied a loan prepayment correctly. Paste the old and new payment schedules; it works out the rate, finds what went wrong (unapplied payment, missing principal, a rate increase, days charged twice…) and drafts the claim. No column mapping needed: it recognises them by arithmetic. TypeScript core, React, three.js; nothing leaves the browser.
+
+## Dos repositorios
+
+| Repositorio | Qué tiene |
+|---|---|
+| **domino**, este | La pantalla: fichas, formulario y resultado |
+| [domino-calculo](https://github.com/JuanPescoran/domino-calculo) | El cálculo: leer la tabla, hallar la tasa, comparar y redactar |
+
+No hay servidor: por eso nada sale de tu equipo.
 
 ## Qué problema resuelve
 
@@ -40,7 +49,7 @@ python pruebas/recorrido.py
 
 ## Qué tan bien funciona
 
-[La medición](docs/medicion.md) la escribe una prueba: 200 préstamos bien aplicados y 1,400 con un error sembrado. No acusó a ninguno de los buenos y encontró la causa en todos los malos. El banco de esa prueba es inventado: **falta probarlo con cronogramas de personas**.
+[La medición](https://github.com/JuanPescoran/domino-calculo/blob/main/docs/medicion.md) la escribe una prueba del cálculo: 200 préstamos bien aplicados y 1,400 con un error sembrado. No acusó a ninguno de los buenos y encontró la causa en todos los malos. El banco de esa prueba es inventado: **falta probarlo con cronogramas de personas**.
 
 ## Límites
 

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { soles as conEspacio } from '../prestamo';
+import { soles as conEspacio } from 'domino-calculo';
 import { DEL_BANCO, malAplicado, meses, N, pendientes, planear, PORTE } from './ejemplo';
 import { junto, mesDe, redondo } from './fechas';
 import { LEMA } from './nombre';

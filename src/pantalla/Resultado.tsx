@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { contar, fechaCorta, redactarReclamo, soles as conEspacio, type Pago, type Veredicto } from '../prestamo';
+import { contar, fechaCorta, redactarReclamo, soles as conEspacio, type Pago, type Veredicto } from 'domino-calculo';
 import { junto, mesDe } from './fechas';
 import { corregir, fichasDe } from './tablas';
 import { Tablero } from './Tablero';

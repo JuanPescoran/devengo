@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { corregir, fichasDe } from '../../src/pantalla/tablas';
-import { comprobarPago, leerCronograma, type Eleccion } from '../../src/prestamo';
-import { cronogramaDe, prestamo, textoDe } from '../prestamo/ayuda';
+import { comprobarPago, leerCronograma, type Eleccion } from 'domino-calculo';
+import { credito, cronogramaDe, textoDe } from '../ayuda';
 
 const antes = cronogramaDe('paita-antes');
 const juzgar = (nuevo: string | undefined, eleccion: Eleccion = 'plazo') =>
@@ -23,7 +23,7 @@ describe('las fichas de un préstamo', () => {
   });
 
   it('un crédito de 20 años cabe en 40 fichas y lo dice', () => {
-    const casa = prestamo({ monto: 200000, tea: 0.08, cuotas: 240, conteo: 'dias' });
+    const casa = credito(200000, 0.0064, 240);
     const { vista, cada, meses } = fichasDe(comprobarPago(casa, { fecha: casa.cuotas[11]!.fecha, monto: 20000, eleccion: 'plazo' }));
     expect(cada).toBe(6);
     expect(vista.fichas).toHaveLength(38);
