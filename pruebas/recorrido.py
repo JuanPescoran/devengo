@@ -13,6 +13,12 @@ from playwright.sync_api import sync_playwright
 
 RAIZ = Path(__file__).resolve().parent.parent
 TAMANOS = {"celular": (360, 640), "computadora": (1280, 800)}
+ANCHOS = (900, 1024, 1200, 1280, 1440, 1920)
+CHOQUE = """() => {
+  const texto = Math.max(...[...document.querySelectorAll(".cabeza h1, .cabeza p, .pasos article *")]
+    .flatMap((e) => { const r = document.createRange(); r.selectNodeContents(e); return [...r.getClientRects()].map((c) => c.right) }));
+  return texto - document.querySelector(".hueco").getBoundingClientRect().left;
+}"""
 
 
 class Callado(http.server.SimpleHTTPRequestHandler):
@@ -80,6 +86,14 @@ def principal() -> None:
             assert not errores, errores
             print(f"{nombre}: bien")
             pagina.close()
+        for ancho in ANCHOS:
+            pagina = navegador.new_page(viewport={"width": ancho, "height": 768}, reduced_motion="reduce")
+            pagina.goto(direccion)
+            pagina.locator(".invita").wait_for()
+            choque = pagina.evaluate(CHOQUE)
+            assert choque <= 0, f"A {ancho} de ancho, las fichas entran {choque:.0f} px en el texto"
+            pagina.close()
+        print("texto y fichas no se tocan: bien")
         navegador.close()
 
 
