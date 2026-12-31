@@ -1,12 +1,12 @@
 # <img src="public/favicon.svg" width="28" alt=""> Dominó
 
-[![CI](https://github.com/JuanPescoran/devengo/actions/workflows/ci.yml/badge.svg)](https://github.com/JuanPescoran/devengo/actions/workflows/ci.yml)
+[![CI](https://github.com/JuanPescoran/domino/actions/workflows/ci.yml/badge.svg)](https://github.com/JuanPescoran/domino/actions/workflows/ci.yml)
 
 Adelantaste plata a tu préstamo. Dominó te dice si el banco la aplicó bien, cuánto pagarías de más si no, y qué escribir en tu reclamo. Todo se calcula en tu equipo.
 
 ![Las fichas de un préstamo: diez cayeron con un pago anticipado](docs/captura.png)
 
-[Demo](https://juanpescoran.github.io/devengo/) · **In English:** checks whether a Peruvian bank applied a loan prepayment correctly. Paste the old and new payment schedules; it works out the rate, finds what went wrong (unapplied payment, missing principal, a rate increase, days charged twice…) and drafts the claim. No column mapping needed: it recognises them by arithmetic. TypeScript core, React, three.js; nothing leaves the browser.
+[Demo](https://juanpescoran.github.io/domino/) · **In English:** checks whether a Peruvian bank applied a loan prepayment correctly. Paste the old and new payment schedules; it works out the rate, finds what went wrong (unapplied payment, missing principal, a rate increase, days charged twice…) and drafts the claim. No column mapping needed: it recognises them by arithmetic. TypeScript core, React, three.js; nothing leaves the browser.
 
 ## Qué problema resuelve
 
