@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { contar, fechaCorta, redactarReclamo, soles as conEspacio, type Pago, type Veredicto } from 'domino-calculo';
 import { junto, mesDe } from './fechas';
-import { corregir, fichasDe } from './tablas';
+import { corregir, fichasDe, queRevisar } from './tablas';
 import { Tablero } from './Tablero';
 
 const soles = (x: number) => junto(conEspacio(x));
@@ -12,7 +12,7 @@ export function Resultado({ pago, veredicto: v }: { pago: Pago; veredicto: Vered
   const filas = useMemo(() => corregir(v), [v]);
   const reclamo = redactarReclamo(pago, v);
   const rojas = vista.fichas.filter((f) => f.mal).length;
-  const dudosas = [...new Set(v.dudas.map((d) => d.cuota))].join(', ');
+  const revisar = queRevisar(v.dudas);
   return (
     <>
       <div className="ancho">{titular(v)}</div>
@@ -25,9 +25,9 @@ export function Resultado({ pago, veredicto: v }: { pago: Pago; veredicto: Vered
         </>
       )}
       <div className="ancho">
-        {dudosas && <p>Las cifras de la cuota {dudosas} no suman. Casi siempre es un error al copiar: compárala con el papel del banco y vuelve a comprobar.</p>}
-        {!dudosas && v.hallazgos.length > 0 && <ul>{v.hallazgos.map((h, k) => <li key={k}>{junto(contar(h))}</li>)}</ul>}
-        {!dudosas && v.nuevo && <Hoja filas={filas} bien={!v.hallazgos.length} />}
+        {revisar.length > 0 && <><ul>{revisar.map((r) => <li key={r}>{r}</li>)}</ul><p>Casi siempre es un error al copiar. Compara con el papel del banco y vuelve a comprobar.</p></>}
+        {!revisar.length && v.hallazgos.length > 0 && <ul>{v.hallazgos.map((h, k) => <li key={k}>{junto(contar(h))}</li>)}</ul>}
+        {!revisar.length && v.nuevo && <Hoja filas={filas} bien={!v.hallazgos.length} />}
         {reclamo && <Reclamo texto={reclamo} />}
       </div>
     </>

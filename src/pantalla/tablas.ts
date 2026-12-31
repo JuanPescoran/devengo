@@ -47,3 +47,23 @@ function interesMalo(h: Hallazgo): [number | null, number] {
   return h.que === 'cuota' ? [h.desvio.cuota, h.desvio.esperado] : [null, 0];
 }
 
+
+const NO_CUADRA: Record<Veredicto['dudas'][number]['por'], (cuales: string) => string> = {
+  suma: (c) => `las cifras de ${c} no suman.`,
+  saldo: (c) => `el saldo de ${c} no baja lo que dice el capital.`,
+  fecha: (c) => `la fecha de ${c} no existe o no calza con su interés.`,
+  fila: (c) => `falta o no se lee ${c}.`,
+};
+
+/** Qué volver a copiar, por cronograma y motivo. Si falta una cuota, el saldo no baja por eso y no se menciona. */
+export function queRevisar(dudas: Veredicto['dudas']): string[] {
+  return (['antes', 'nuevo'] as const).flatMap((donde) => {
+    const suyas = dudas.filter((d) => d.donde === donde);
+    const faltaAlgo = suyas.some((d) => d.por === 'fecha' || d.por === 'fila');
+    return (['fecha', 'fila', 'suma', 'saldo'] as const).filter((por) => por !== 'saldo' || !faltaAlgo).flatMap((por) => {
+      const cuotas = suyas.filter((d) => d.por === por).map((d) => d.cuota);
+      const cuales = cuotas.length > 1 ? `las cuotas ${cuotas.slice(0, -1).join(', ')} y ${cuotas.at(-1)}` : `la cuota ${cuotas[0]}`;
+      return cuotas.length ? [`En el cronograma ${donde === 'antes' ? 'anterior' : 'nuevo'}, ${NO_CUADRA[por](cuales)}`] : [];
+    });
+  });
+}
