@@ -97,12 +97,12 @@ footer .ancho { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content:
 
 @media (min-width: 900px) {
   h2 { font-size: 2.125rem }
-  .recorrido { grid-template-columns: minmax(400px, 34rem) 1fr }
+  .recorrido { --columna: min(46vw, 34rem); grid-template-columns: var(--columna) 1fr }
   .recorrido .mesa { grid-area: 1 / 1 / 3 / 3; top: 0; height: 100svh; box-shadow: none }
-  .hueco { inset: 90px 40px 60px max(480px, 40%) }
+  .hueco { inset: 90px 40px 60px max(var(--columna) + 16px, 40%) }
   .mesa.chica .hueco { inset: 20px 40px }
   .cabeza { padding: 24px 0 0 40px }
-  .cabeza h1 { font-size: 2.875rem; margin: 6vh 0 12px }
+  .cabeza h1 { font-size: min(2.875rem, 3.7vw); margin: 6vh 0 12px }
   .pasos { z-index: 3; padding: 0 0 0 40px; pointer-events: none }
   .pasos article { min-height: 100svh; align-content: center; padding: 0; gap: 14px }
   .pasos article:first-child { min-height: 46svh; align-content: start; padding-top: 28px }
