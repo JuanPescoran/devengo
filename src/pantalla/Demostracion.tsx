@@ -2,10 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { soles as conEspacio } from '../prestamo';
 import { DEL_BANCO, malAplicado, meses, N, pendientes, planear, PORTE } from './ejemplo';
 import { junto, mesDe, redondo } from './fechas';
-import { LEMA } from './marca';
+import { LEMA } from './nombre';
 import { Marca } from './Marca';
 import { Tablero } from './Tablero';
-import type { Vista } from './tablero/tablero';
+import type { Vista } from './fichas/tablero';
 
 const soles = (x: number) => redondo(junto(conEspacio(x)));
 const [INVITADA, ESPERA] = [20, 5200];

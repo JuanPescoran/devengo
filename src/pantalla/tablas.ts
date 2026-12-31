@@ -1,5 +1,5 @@
 import type { Cuota, Hallazgo, Veredicto } from '../prestamo';
-import type { Vista } from './tablero/tablero';
+import type { Vista } from './fichas/tablero';
 
 const MAXIMO = 40;
 const FILAS = 5;

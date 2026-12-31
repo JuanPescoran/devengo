@@ -13,8 +13,8 @@ Autonomía: 1
 
 - `src/prestamo/` cálculo puro. Se importa desde `index.ts`.
 - `src/pantalla/` React. No calcula préstamos: llama a `src/prestamo/`.
-- `src/pantalla/tablero/` las fichas en 3D. `tablero.ts` recibe qué ficha cae y cuál está mal; no sabe de préstamos.
-- `src/pantalla/ejemplo.ts` el préstamo de la portada. `marca.ts` el nombre.
+- `src/pantalla/fichas/` las fichas en 3D. `tablero.ts` recibe qué ficha cae y cuál está mal; no sabe de préstamos.
+- `src/pantalla/ejemplo.ts` el préstamo de la portada. `nombre.ts` el nombre.
 - `pruebas/` Vitest, `fast-check` y el recorrido. `pruebas/prestamo/bancos/` cronogramas publicados por bancos.
 - `docs/decisiones.md` por qué está así. `docs/medicion.md` lo escribe una prueba.
 
@@ -28,4 +28,5 @@ Autonomía: 1
 - Nada de `dangerouslySetInnerHTML` ni recursos de internet: la compilación lleva `Content-Security-Policy`.
 - Una dependencia nueva se justifica en `docs/decisiones.md`.
 - Un cronograma de una persona real no entra al repositorio, ni sin nombre.
+- Dos archivos no se distinguen solo por una mayúscula: en Windows son el mismo.
 - Los PR apuntan a `main`, también cuando uno sigue a otro.

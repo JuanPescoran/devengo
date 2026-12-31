@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { crearTablero, Vista } from './tablero/tablero';
+import type { crearTablero, Vista } from './fichas/tablero';
 
 interface Props {
   meses: (number | null)[];
@@ -20,7 +20,7 @@ export function Tablero({ meses, vista, alTocar, invitacion }: Props) {
 
   useEffect(() => {
     let montado = true;
-    Promise.all([import('./tablero/tablero'), document.fonts.load('800 104px Gabarito')])
+    Promise.all([import('./fichas/tablero'), document.fonts.load('800 104px Gabarito')])
       .then(([{ crearTablero }]) => {
         if (!montado || !lienzo.current || !hueco.current) return;
         motor.current = crearTablero({

@@ -1,4 +1,4 @@
-import { NOMBRE } from './marca';
+import { NOMBRE } from './nombre';
 
 /** Una ficha en pie y otra que ya cae. */
 export function Signo() {
