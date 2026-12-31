@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEL_BANCO, deMuestra, malAplicado, N, planear } from '../../src/pantalla/ejemplo';
-import { comprobarPago, leerCronograma } from '../../src/prestamo';
+import { comprobarPago, leerCronograma } from 'domino-calculo';
 
 describe('el ejemplo de la portada', () => {
   it('cada ficha que se empuja deja justo las cuotas que quedan de pie', () => {

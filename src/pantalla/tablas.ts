@@ -1,4 +1,4 @@
-import type { Cuota, Hallazgo, Veredicto } from '../prestamo';
+import type { Cuota, Hallazgo, Veredicto } from 'domino-calculo';
 import type { Vista } from './fichas/tablero';
 
 const MAXIMO = 40;

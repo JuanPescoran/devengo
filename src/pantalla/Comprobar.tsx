@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { comprobarPago, ErrorDeEntrada, leerCronograma, type Eleccion, type Pago, type Veredicto } from '../prestamo';
+import { comprobarPago, ErrorDeEntrada, leerCronograma, type Eleccion, type Pago, type Veredicto } from 'domino-calculo';
 import { deMuestra } from './ejemplo';
 import { Resultado } from './Resultado';
 

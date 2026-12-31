@@ -1,0 +1,1 @@
+Ejemplos que publica [Caja Paita](https://www.cajapaita.pe/wp-content/uploads/2025/09/Formulas_CREDIPLAZO_sin_desgravamen.pdf) para explicar su fórmula. No hay datos de clientes. La colección completa está en [domino-calculo](https://github.com/JuanPescoran/domino-calculo/tree/main/pruebas/bancos).

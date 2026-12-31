@@ -11,16 +11,16 @@ Autonomía: 1
 
 ## Mapa
 
-- `src/prestamo/` cálculo puro. Se importa desde `index.ts`.
-- `src/pantalla/` React. No calcula préstamos: llama a `src/prestamo/`.
+- El cálculo está en [domino-calculo](https://github.com/JuanPescoran/domino-calculo) y llega como paquete. Si falla una cuenta, se arregla allá.
+- `src/pantalla/` React. No calcula préstamos: llama a `domino-calculo`.
 - `src/pantalla/fichas/` las fichas en 3D. `tablero.ts` recibe qué ficha cae y cuál está mal; no sabe de préstamos.
 - `src/pantalla/ejemplo.ts` el préstamo de la portada. `nombre.ts` el nombre.
-- `pruebas/` Vitest, `fast-check` y el recorrido. `pruebas/prestamo/bancos/` cronogramas publicados por bancos.
-- `docs/decisiones.md` por qué está así. `docs/medicion.md` lo escribe una prueba.
+- `pruebas/` Vitest y el recorrido.
+- `docs/decisiones.md` por qué está así.
 
 ## Reglas
 
-- El cálculo no usa pantalla, red, reloj ni azar.
+- Una versión nueva del cálculo: `npm install` con la dirección de su Release. El candado guarda la huella.
 - Español de Perú. Identificadores sin ñ ni tildes. Cifras con punto decimal y coma de miles.
 - Sin comentarios, salvo documentación de funciones públicas.
 - Una entrada mala lanza `ErrorDeEntrada` con el campo y cómo corregirlo.
