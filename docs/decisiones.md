@@ -39,4 +39,5 @@ La pregunta es «adelanté plata a mi préstamo, ¿el banco lo aplicó bien?». 
 | Solo se dibuja mientras algo se mueve | No gasta batería con la página quieta | Dibujar siempre |
 | `@fontsource/gabarito` y `gochi-hand` | Letras dentro del repositorio, con licencia libre, sin internet | La letra del sistema |
 | `Content-Security-Policy` solo en la versión compilada | El servidor de desarrollo de Vite inyecta código en línea | Permitir `unsafe-inline` |
+| Un solo repositorio, con el cálculo y la pantalla separados por dentro. `pruebas/limites.test.ts` falla si uno se mete en el otro | No hay servidor: todo corre en el navegador, y por eso nada sale del equipo. Se separa en otro repositorio cuando exista un servidor o cuando otra aplicación necesite `src/prestamo/` | Un repositorio para el cálculo y otro para la pantalla desde hoy: cada cambio pediría dos PR y una versión publicada en el medio |
 | El recorrido con Playwright queda fuera de CI | Tendría que descargar un navegador en cada ejecución | Agregarlo al flujo |

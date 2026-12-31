@@ -20,7 +20,7 @@ Autonomía: 1
 
 ## Reglas
 
-- El cálculo no usa pantalla, red, reloj ni azar.
+- El cálculo no usa pantalla, red, reloj, azar ni librerías. La pantalla lo importa solo desde `../prestamo`. `pruebas/limites.test.ts` lo comprueba.
 - Español de Perú. Identificadores sin ñ ni tildes. Cifras con punto decimal y coma de miles.
 - Sin comentarios, salvo documentación de funciones públicas.
 - Una entrada mala lanza `ErrorDeEntrada` con el campo y cómo corregirlo.
