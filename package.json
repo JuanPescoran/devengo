@@ -1,7 +1,7 @@
 {
-  "name": "devengo",
+  "name": "domino",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "license": "MIT",
   "engines": {
@@ -15,8 +15,6 @@
     "vista": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/fraunces": "^6.0.3",
-    "@fontsource-variable/instrument-sans": "^6.0.1",
     "@fontsource/gabarito": "^6.0.1",
     "@fontsource/gochi-hand": "^6.0.0",
     "react": "^19.3.1",

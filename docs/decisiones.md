@@ -1,40 +1,10 @@
 # Decisiones
 
-| Qué | Por qué | Qué se descartó |
-|---|---|---|
-| Vite 8, React 19 solo en la pantalla, TypeScript estricto, Vitest 5 | Compilación estática para GitHub Pages; el cálculo se prueba sin navegador | Un marco con servidor: no hay nada que servir |
-| `fast-check` en desarrollo | Las propiedades se prueban con muchos casos que nadie escribiría a mano | Solo ejemplos fijos |
-| `@vitejs/plugin-react` y los tipos de React en desarrollo | Los necesitan Vite y TypeScript para la pantalla | Configurar JSX a mano |
-| Coma flotante, sin librería decimal | Basta para comparar a céntimos y las tasas piden potencias fraccionarias | Aritmética decimal |
-| Bisección para TREA y TCEA, hasta agotar la precisión | Con cambio de signo comprobado siempre converge | Newton: puede irse a una raíz falsa |
-| Amortización francesa con fórmula cerrada por periodo | Restar cuota menos interés pierde precisión con tasas altas y plazos largos | Acumular periodo a periodo |
-| El último periodo amortiza el saldo que queda | El saldo termina en 0 exacto | Dejar residuos de redondeo |
-| Tasas y porcentajes entran como `5` para 5 % | Toda la entrada usa la misma unidad que el enunciado de clase | Mezclar fracciones y porcentajes |
-| Colocación opcional, igual al precio | Permite resolver un ejercicio que no la da | Suponer 100 % |
-| Sin periodos irregulares | Cada convención de cupón corto o largo da otro número | Elegir una sin decirlo |
-| Vencimiento a fin de mes: pagos a fin de mes, o en el día 28, 29 o 30 si así calza la emisión | Los dos calendarios existen y la emisión dice cuál es; si calzan ambos gana el fin de mes | Exigir siempre fin de mes |
-| 30E/360 con base 360 | Regla corta: solo recorta el día 31. Un periodo que cierra a fin de febrero cuenta menos de 180 días | La variante estadounidense de 30/360 |
-| `comprobar` devuelve todas las causas que calzan | Una columna puede no alcanzar para distinguirlas | Elegir la más probable |
-| Columna en negativo se compara sin signo, y se avisa | `PAGO` de Excel devuelve la cuota en negativo | Marcarla como desvío |
-| Cada cupón es un cuadrado de área proporcional a su pago, con la parte encendida proporcional a su valor presente | Toda la luz junta es el precio y se ve de un vistazo | Una tira horizontal (los cupones chicos casi desaparecen) y una sola columna (dejan de ser cupones). Propuesta de Claude |
-| Un tamaño mínimo para tocar, con aviso cuando se usa | Un cupón de 8 píxeles no se puede tocar | Área exacta sin poder tocarlo |
-| Más de 48 periodos se juntan en la lámina | Hasta 1200 piezas no se distinguen | Desplazar de lado |
-| Cuadrados en DOM con CSS, sin motor gráfico | Cada cupón es un botón con teclado y lector de pantalla | Canvas o WebGL |
-| `@fontsource-variable/fraunces` e `instrument-sans` | Letras dentro del repositorio, con licencia libre, sin internet | La letra del sistema |
-| `Content-Security-Policy` solo en la versión compilada | El servidor de desarrollo de Vite inyecta código en línea | Permitir `unsafe-inline` |
-| El recorrido con Playwright queda fuera de CI | Tendría que descargar un navegador en cada ejecución | Agregarlo al flujo |
-| Una lámpara que va al cupón desviado | El momento fuerte se ve: la luz viaja hasta tu error | Solo un resplandor sin objeto. Propuesta de Claude |
-| La coma con tres cifras detrás se lee como miles (`1,000` es mil) | Es el formato de Excel en Perú y no se puede distinguir de una coma decimal | Rechazar toda coma sin punto, (lo propuso la revisión): también rechazaría `1,000` |
-| El divisor de la fracción son los días 30E/360 del periodo, aunque no sean 360 / f | La revisión señaló que la víspera de un pago el 31 ya da fracción 1. Es propio de 30E/360; dividir entre 180 puede dar fracciones mayores que 1 | Divisor fijo 360 / f |
-| `comprobar` avisa del error típico que calza mejor aun dentro de la tolerancia, salvo que el redondeo del alumno ya explique la diferencia | Con nominales chicos el error cabe en la tolerancia; pero 1.0046 escrito como 1.00 es una cuenta correcta, y así no se acusa. Lo encontró la prueba con casos al azar en CI | Callar siempre, marcarlo como desvío, o acusar a quien redondeó bien |
-| El cupón grande lleva impreso cupón, principal, lo que paga y lo que vale hoy | Sin eso era un bloque vacío | Dejar solo el monto. Pedido del encargo |
-| En computadora, una tabla corta del flujo bajo el botón | Llena el hueco y muestra que el precio es la suma | La cuenta del cupón fija al costado, que ya abre al tocar |
-| En un celular, los cupones chicos van en fila y miden unos 30 px | Así el cupón grande tiene sitio para lo impreso | Botones de 44 px en dos filas |
-| Cifras con coma de miles, y la coma de miles se acepta al escribir | Así se escriben en el Perú | Rechazarla en el formulario |
+Qué se eligió, por qué y qué se dejó de lado. Este repositorio empezó como una calculadora de bonos; esa versión quedó en la historia, antes de «Pantalla de Dominó».
 
 ## Préstamos: comprobar un pago anticipado
 
-La pregunta nueva es «adelanté plata a mi préstamo, ¿el banco lo aplicó bien?». Vive en `src/prestamo/` y no toca la calculadora de bonos.
+La pregunta es «adelanté plata a mi préstamo, ¿el banco lo aplicó bien?». Vive en `src/prestamo/`.
 
 | Decisión | Por qué | Qué se descartó |
 |---|---|---|
@@ -52,3 +22,21 @@ La pregunta nueva es «adelanté plata a mi préstamo, ¿el banco lo aplicó bie
 | Si nadie preguntó qué reducir, corresponde reducir el número de cuotas | Lo dice el artículo 29 | Dejarlo sin veredicto |
 | No hay texto de reclamo si una cifra parece mal copiada, o si lo que falta es casi una cuota | Lo segundo pasa cuando la persona escribe el pago sin restar la cuota del mes. Un reclamo equivocado le hace perder tiempo y razón | Redactarlo con una advertencia |
 | El código decide y no hay IA en esta parte | Es una cuenta con una sola respuesta. La IA solo haría falta para leer una foto, y estas mismas pruebas de suma dirían si leyó bien | Preguntarle a un modelo si el banco cobró bien |
+
+## Pantalla
+
+| Decisión | Por qué | Qué se descartó |
+|---|---|---|
+| Cada cuota es una ficha de dominó, y los puntos suman el mes en que vence | «Tumbar cuotas» ya se dice así, y lo que falta por pagar se ve de un vistazo | Un almanaque que pierde hojas; quedó como segunda idea |
+| Se empuja la ficha con el dedo y la app dice cuánto cuesta | Contesta «¿cuánto necesito para terminar en tal mes?», que es lo que uno se pregunta. Pedido de Juan: una barra deslizante era demasiado común | Una barra para elegir el monto |
+| Dos botones hacen lo mismo que el dedo | Con teclado o lector de pantalla no se puede empujar una ficha | Solo el 3D |
+| La parte roja de cada ficha es lo que se queda el banco | Muestra lo que cuesta no adelantar sin una sola tabla | Un gráfico de barras |
+| El resultado se enseña como la hoja del banco corregida con lapicero rojo | Las fichas dicen cuántas cuotas; la hoja dice qué cifra reclamar | Solo las fichas |
+| El pago mal aplicado del ejemplo usa la proporción de un caso real: S/ 16,582.39 de S/ 35,383.59 | Así el ejemplo no exagera. Sale de la [Resolución 3129-2025/SPC de Indecopi](https://img.lpderecho.pe/wp-content/uploads/2026/01/Resolucion-3129-2025-SPC-Indecopi-LPDerecho.pdf) | Una proporción inventada |
+| La página no nombra a los bancos sancionados | La herramienta es para revisar cualquier préstamo. Quien quiera el nombre abre la fuente | Nombrarlos en el texto |
+| Con más de 40 cuotas, cada ficha junta varias y se dice | Un crédito de 20 años son 240 fichas de un píxel | Desplazar de lado |
+| `three` 0.188, cargado después de que la página ya se ve | Las fichas tienen que caer, chocar y dar sombra. Pesa 143 KB comprimido y no frena el texto | Imágenes calculadas antes: no servirían para el préstamo de cada quien |
+| Solo se dibuja mientras algo se mueve | No gasta batería con la página quieta | Dibujar siempre |
+| `@fontsource/gabarito` y `gochi-hand` | Letras dentro del repositorio, con licencia libre, sin internet | La letra del sistema |
+| `Content-Security-Policy` solo en la versión compilada | El servidor de desarrollo de Vite inyecta código en línea | Permitir `unsafe-inline` |
+| El recorrido con Playwright queda fuera de CI | Tendría que descargar un navegador en cada ejecución | Agregarlo al flujo |

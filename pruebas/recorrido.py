@@ -1,88 +1,87 @@
+"""Recorre la versión compilada como una persona: empuja, baja, comprueba y lee el reclamo.
+
+Uso: npm run compilar && python pruebas/recorrido.py [carpeta para las capturas]
+"""
+
 import functools
 import http.server
-import pathlib
-import shutil
 import sys
-import tempfile
 import threading
+from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-compilado = pathlib.Path(__file__).resolve().parent.parent / 'dist'
-if not (compilado / 'index.html').exists():
-    sys.exit('No hay compilación. Corre primero: npm run compilar')
+RAIZ = Path(__file__).resolve().parent.parent
+TAMANOS = {"celular": (360, 640), "computadora": (1280, 800)}
 
 
 class Callado(http.server.SimpleHTTPRequestHandler):
-    def log_message(self, *args):
+    def log_message(self, *_):
         pass
 
 
-with tempfile.TemporaryDirectory() as raiz:
-    shutil.copytree(compilado, pathlib.Path(raiz) / 'devengo')
-    servidor = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Callado, directory=raiz))
+def servir() -> str:
+    servidor = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Callado, directory=RAIZ / "dist"))
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
-    url = f'http://127.0.0.1:{servidor.server_port}/devengo/'
-    avisos = []
+    return f"http://127.0.0.1:{servidor.server_port}/index.html"
+
+
+def recorrer(pagina, foto) -> None:
+    titulo = pagina.locator("article[data-paso='0'] h2")
+    assert titulo.inner_text() == "Empuja una ficha"
+    foto("1-portada")
+    lienzo = pagina.locator(".recorrido canvas").bounding_box()
+    angosto = pagina.viewport_size["width"] < 900
+    pagina.mouse.click(lienzo["x"] + lienzo["width"] * (0.5 if angosto else 0.62), lienzo["y"] + lienzo["height"] * (0.65 if angosto else 0.5))
+    pagina.wait_for_function("document.querySelector(\"article[data-paso='0'] h2\").textContent.includes('tumbas')")
+    pagina.wait_for_timeout(600)
+    foto("2-empujada")
+    caidas = titulo.inner_text()
+    pagina.get_by_role("button", name="Tumbar una más").click()
+    assert titulo.inner_text() != caidas
+
+    pagina.get_by_role("link", name="Comprobar mi pago").click()
+    pagina.get_by_role("button", name="Comprobar mi pago").click()
+    assert "Todavía no puedo comprobarlo" in pagina.inner_text(".salida")
+    pagina.get_by_role("button", name="Llenar con un ejemplo").click()
+    pagina.get_by_role("button", name="Comprobar mi pago").click()
+    pagina.locator(".hoja .mal").wait_for()
+    pagina.wait_for_timeout(900)
+    foto("3-resultado")
+    salida = pagina.inner_text(".salida")
+    assert "No cuadra" in salida and "artículo 29" in salida
+    pagina.fill("#nuevo", "")
+    pagina.get_by_role("button", name="Comprobar mi pago").click()
+    assert "Deben quedarte 20 cuotas" in pagina.inner_text(".salida")
+    ancho = pagina.evaluate("[document.documentElement.scrollWidth, innerWidth]")
+    assert ancho[0] <= ancho[1], f"La página se sale de lado: {ancho}"
+
+
+def principal() -> None:
+    capturas = Path(sys.argv[1]) if len(sys.argv) > 1 else None
+    direccion = servir()
     with sync_playwright() as p:
-        navegador = p.chromium.launch()
-        for ancho, alto in ((360, 640), (1280, 800)):
-            pagina = navegador.new_page(viewport={'width': ancho, 'height': alto})
-            pagina.on('console', lambda m: avisos.append(m.text))
-            pagina.on('pageerror', lambda e: avisos.append(str(e)))
-            pagina.on('request', lambda r: r.url.startswith((url, 'data:')) or avisos.append('salió a ' + r.url))
-            pagina.goto(url)
-            pagina.wait_for_selector('.cupon')
-            sin_desborde = lambda: pagina.evaluate('document.documentElement.scrollWidth') <= ancho
-            assert sin_desborde()
-            assert 'Principal' in pagina.locator('.impreso').first.inner_text()
-            assert pagina.locator('.resumen-flujo').is_visible() == (ancho >= 900)
-            boton = pagina.get_by_role('button', name='Comparar con mi Excel').bounding_box()
-            assert boton['y'] + boton['height'] <= alto, 'el botón principal no entra en la primera pantalla'
+        navegador = p.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
+        for nombre, (ancho, alto) in TAMANOS.items():
+            pagina = navegador.new_page(viewport={"width": ancho, "height": alto}, reduced_motion="reduce")
+            errores: list[str] = []
+            pagina.on("pageerror", lambda e: errores.append(str(e)))
+            pagina.on("console", lambda m: errores.append(m.text) if m.type == "error" else None)
+            pagina.on("request", lambda r: errores.append(r.url) if not r.url.startswith((direccion.rsplit("/", 1)[0], "data:", "blob:")) else None)
+            pagina.goto(direccion)
+            pagina.locator(".invita").wait_for()
 
-            precio = pagina.locator('.precio output')
-            antes = precio.inner_text()
-            pagina.get_by_role('slider').focus()
-            pagina.keyboard.press('ArrowRight')
-            assert precio.inner_text() != antes
-            pagina.keyboard.press('ArrowLeft')
+            def foto(cual: str) -> None:
+                if capturas:
+                    capturas.mkdir(parents=True, exist_ok=True)
+                    pagina.screenshot(path=capturas / f"{nombre}-{cual}.png")
 
-            pagina.locator('.cupon').nth(9).focus()
-            pagina.keyboard.press('Enter')
-            assert '1,024' in pagina.get_by_role('dialog').inner_text()
-            pagina.keyboard.press('Escape')
-            assert pagina.get_by_role('dialog').count() == 0
-
-            pagina.get_by_role('button', name='Comparar con mi Excel').click()
-            pagina.get_by_role('button', name='Buscar mi fila').click()
-            assert 'No pegaste nada' in pagina.get_by_role('alert').inner_text()
-            columna = pagina.get_by_label('Pega la columna')
-            columna.fill('<img src=x onerror=alert(1)>')
-            pagina.get_by_role('button', name='Buscar mi fila').click()
-            assert pagina.locator('dialog img').count() == 0
-            pagina.get_by_role('button', name='Poner un ejemplo con error').click()
-            pagina.get_by_role('button', name='Buscar mi fila').click()
-            assert 'entre 2' in pagina.locator('.veredicto').inner_text()
-
-            pagina.get_by_role('button', name='Comparar con mi Excel').click()
-            pagina.get_by_label('Pega la columna').fill('25\n25')
-            pagina.get_by_role('button', name='Buscar mi fila').click()
-            assert 'revisa' in pagina.locator('.veredicto h2').inner_text()
-
-            pagina.get_by_label('Valor nominal').fill('')
-            pagina.get_by_role('button', name='Calcular este bono').click()
-            assert 'el valor nominal' in pagina.get_by_role('alert').inner_text()
-            pagina.get_by_role('button', name='Vaciar').click()
-            assert pagina.get_by_text('La mesa está vacía').is_visible()
-            pagina.get_by_role('button', name='Volver al ejemplo').click()
-            pagina.get_by_role('textbox', name='Años', exact=True).fill('100')
-            pagina.get_by_label('Pagos por año').select_option('12')
-            pagina.get_by_role('button', name='Calcular este bono').click()
-            assert pagina.locator('.cupon').count() <= 48
-            assert sin_desborde()
+            recorrer(pagina, foto)
+            assert not errores, errores
+            print(f"{nombre}: bien")
             pagina.close()
         navegador.close()
-    servidor.shutdown()
 
-assert not avisos, avisos
-print('Recorrido en 360×640 y 1280×800: todo bien.')
+
+if __name__ == "__main__":
+    principal()
