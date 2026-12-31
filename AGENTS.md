@@ -23,7 +23,6 @@ Autonomía: 1
 - Una versión nueva del cálculo: `npm install` con la dirección de su Release. El candado guarda la huella.
 - Español de Perú. Identificadores sin ñ ni tildes. Cifras con punto decimal y coma de miles.
 - Sin comentarios, salvo documentación de funciones públicas.
-- Una entrada mala lanza `ErrorDeEntrada` con el campo y cómo corregirlo.
 - La duda va a favor del banco: no se acusa sin poder sostenerlo.
 - Nada de `dangerouslySetInnerHTML` ni recursos de internet: la compilación lleva `Content-Security-Policy`.
 - Una dependencia nueva se justifica en `docs/decisiones.md`.
